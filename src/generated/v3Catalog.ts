@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "d16c32c700bb8505b8f2d1ad658639d25bc5bfadc4af8a15eefab2a51a85af3c";
+export const V3_CATALOG_SOURCE_SHA256 = "ff14f08d46240401aab71993964f7053c561e70de73feeb586a0986763a3cc71";
 
 export const V3_ENDPOINTS = [
   {
@@ -3302,6 +3302,789 @@ export const V3_ENDPOINTS = [
       }
     ],
     "queryParams": []
+  },
+  {
+    "operationId": "listHostedApps",
+    "method": "GET",
+    "path": "/v3/hosted-apps",
+    "summary": "List Apps projects",
+    "description": "Lists pilot projects owned by this business.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": []
+  },
+  {
+    "operationId": "createHostedApp",
+    "method": "POST",
+    "path": "/v3/hosted-apps",
+    "summary": "Create a CLI project",
+    "description": "Creates an external project in the Apps pilot.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [],
+      "properties": [
+        "name"
+      ]
+    }
+  },
+  {
+    "operationId": "getHostedApp",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}",
+    "summary": "Read a hosted Apps project",
+    "description": "Returns the project and recent deployment history for either source.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "renameHostedApp",
+    "method": "PATCH",
+    "path": "/v3/hosted-apps/{id}",
+    "summary": "Rename an Apps project",
+    "description": "Updates the visible project name.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [],
+      "properties": [
+        "name"
+      ]
+    }
+  },
+  {
+    "operationId": "archiveHostedApp",
+    "method": "DELETE",
+    "path": "/v3/hosted-apps/{id}",
+    "summary": "Archive an unpublished Apps project",
+    "description": "Schedules removal of the serving Preview and archives the project. Unpublish Production first.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "createHostedAppArtifactUpload",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/artifact-uploads",
+    "summary": "Authorize a private artifact upload",
+    "description": "Request a five-minute PUT URL for one project object. Send the raw ZIP to that URL with the returned headers. Keep the URL and upload_token confidential. The PUT requires no Scalev bearer credential. Complete the upload before requesting a deployment.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "sha256",
+        "size"
+      ],
+      "properties": [
+        "sha256",
+        "size"
+      ]
+    }
+  },
+  {
+    "operationId": "completeHostedAppArtifactUpload",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/artifact-uploads/complete",
+    "summary": "Verify and register an uploaded CLI artifact",
+    "description": "Complete within 15 minutes of authorization. Scalev checks the claimed byte count, SHA-256 and ZIP manifest. Repeated successful completion returns the same artifact ID. Deployment is a separate action.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "upload_token"
+      ],
+      "properties": [
+        "upload_token"
+      ]
+    }
+  },
+  {
+    "operationId": "uploadHostedAppArtifact",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/artifacts",
+    "summary": "Upload a CLI artifact",
+    "description": "Legacy multipart ZIP with verified SHA-256, up to 20 MiB. New clients use the private artifact upload and completion endpoints.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "multipart/form-data"
+      ],
+      "requiredFields": [],
+      "properties": []
+    }
+  },
+  {
+    "operationId": "deployHostedPreview",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/deployments",
+    "summary": "Update Preview",
+    "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set publish to promote exactly this Preview once ready. Poll its promotion_id after Preview succeeds.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "expected_revision",
+        "idempotency_key"
+      ],
+      "properties": [
+        "artifact_id",
+        "expected_revision",
+        "idempotency_key",
+        "publish"
+      ]
+    }
+  },
+  {
+    "operationId": "getHostedDeployment",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/deployments/{deployment_id}",
+    "summary": "Read a deployment",
+    "description": "Read the durable result and any linked promotion ID.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "deployment_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "getHostedDeploymentDiagnostics",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/deployments/{deployment_id}/diagnostics",
+    "summary": "Read deployment diagnostics",
+    "description": "Returns deployment and runtime diagnostics.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "deployment_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "retryHostedDeployment",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/deployments/{deployment_id}/retry",
+    "summary": "Retry a failed deployment",
+    "description": "Reconcile the same immutable deployment.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "deployment_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [],
+      "properties": []
+    }
+  },
+  {
+    "operationId": "getHostedEnvironmentHealth",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/health",
+    "summary": "Read public URL health",
+    "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "getHostedEnvironmentLogs",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/logs",
+    "summary": "Read grouped server logs",
+    "description": "Redacted request details, console messages and exceptions. Use the opaque cursor with the same interval and filters. API keys must explicitly grant hosted_app:logs:read.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:logs:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "from",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        }
+      },
+      {
+        "name": "q",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "range",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "1h",
+            "24h",
+            "7d"
+          ]
+        }
+      },
+      {
+        "name": "severity",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "getHostedEnvironmentMetrics",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/metrics",
+    "summary": "Read traffic and Worker CPU",
+    "description": "Request counts, HTTP 5xx fraction, response latency and CPU quantiles. Time bounds are Unix milliseconds.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "from",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        }
+      },
+      {
+        "name": "range",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "1h",
+            "24h",
+            "7d"
+          ]
+        }
+      },
+      {
+        "name": "to",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "getHostedPreview",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/preview",
+    "summary": "Read hosted Preview",
+    "description": "Returns the serving and latest Preview deployments.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "draft",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "releaseHostedDeployment",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/releases",
+    "summary": "Change Production release",
+    "description": "Publish or roll back to the selected successful deployment, or unpublish Production.",
+    "tags": [
+      "Hosted Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "action",
+        "expected_revision",
+        "idempotency_key"
+      ],
+      "properties": [
+        "action",
+        "deployment_id",
+        "expected_revision",
+        "idempotency_key"
+      ]
+    }
   },
   {
     "operationId": "listKwaiPixels",
