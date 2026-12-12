@@ -2,10 +2,10 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `ad1f250d2e8f5a9323c1609fc3527bb9b50cde29ab02b794d4994f3dc90aa3c9`
-- Total catalog endpoints: 298
-- Read-only GET endpoints: 138
-- Non-destructive write/action endpoints: 123
+- Source OpenAPI SHA-256: `129e30abe7c3dc45934ef254a577612663b6df22053a0b17e1adb8b35be3c59a`
+- Total catalog endpoints: 302
+- Read-only GET endpoints: 140
+- Non-destructive write/action endpoints: 125
 - Destructive write/action endpoints: 37
 
 ## Submission Posture
@@ -26,7 +26,7 @@ Generated from `src/generated/v3Catalog.ts`.
 | WABA | 21 |
 | Orders | 20 |
 | Analytics Setup | 17 |
-| Apps | 13 |
+| Apps | 15 |
 | Business Bundles | 13 |
 | Business Customers | 7 |
 | Landing Pages | 7 |

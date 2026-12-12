@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "ad1f250d2e8f5a9323c1609fc3527bb9b50cde29ab02b794d4994f3dc90aa3c9";
+export const V3_CATALOG_SOURCE_SHA256 = "129e30abe7c3dc45934ef254a577612663b6df22053a0b17e1adb8b35be3c59a";
 
 export const V3_ENDPOINTS = [
   {
@@ -4120,6 +4120,276 @@ export const V3_ENDPOINTS = [
         }
       }
     ]
+  },
+  {
+    "operationId": "listHostedSchedules",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/schedules",
+    "summary": "List scheduled jobs",
+    "description": "Read code-managed jobs, pause state, next run and projected hosting usage for one environment.",
+    "externalDocs": {
+      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "updateHostedSchedule",
+    "method": "PATCH",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/schedules/{name}",
+    "summary": "Pause or resume a scheduled job",
+    "description": "Changes runtime state only. Pausing is available after a plan downgrade. Resuming requires Apps eligibility and starts at the next occurrence.",
+    "externalDocs": {
+      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "paused"
+      ],
+      "properties": [
+        "paused"
+      ]
+    }
+  },
+  {
+    "operationId": "listHostedScheduleRuns",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/schedules/{name}/runs",
+    "summary": "Read scheduled job history",
+    "description": "Newest first. Seven days of sanitized automatic and manual executions, including removed jobs. Use only one cursor at a time. Detailed output requires hosted_app:logs:read.",
+    "externalDocs": {
+      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "runHostedSchedule",
+    "method": "POST",
+    "path": "/v3/hosted-apps/{id}/environments/{env}/schedules/{name}/runs",
+    "summary": "Run a scheduled job now",
+    "description": "Run once, including while paused. Requires an eligible plan. Each dispatch consumes four shared hosting requests even on failure. Reuse the same key to recover a result within seven days. Never retry uncertain external side effects blindly.",
+    "externalDocs": {
+      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:deploy"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "env",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "production"
+          ]
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "idempotency_key"
+      ],
+      "properties": [
+        "idempotency_key"
+      ]
+    }
   },
   {
     "operationId": "createHostedAppFileUpload",
