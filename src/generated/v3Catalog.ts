@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "8368ceaca5abe486787709f1610b2c90c861102637bf91f6116233a7e2cd446f";
+export const V3_CATALOG_SOURCE_SHA256 = "69e73d81edfc7032d0132f6c11de739c0e73b90c882ca03728c01e2e60e7dcd7";
 
 export const V3_ENDPOINTS = [
   {
@@ -2512,6 +2512,555 @@ export const V3_ENDPOINTS = [
       }
     ],
     "queryParams": []
+  },
+  {
+    "operationId": "listEmailEvents",
+    "method": "GET",
+    "path": "/v3/email-events",
+    "summary": "Read email events in ascending order",
+    "description": "Read email events in ascending order.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email_event:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "after_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "environment",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "project_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "recipient",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      {
+        "name": "until",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "listEmailIdentities",
+    "method": "GET",
+    "path": "/v3/email-identities",
+    "summary": "List business sender identities shared with Mailev",
+    "description": "List business sender identities shared with Mailev.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email_broadcast_identity:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createEmailIdentity",
+    "method": "POST",
+    "path": "/v3/email-identities",
+    "summary": "Add a business sender domain",
+    "description": "Add a business sender domain.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email_broadcast_identity:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "CreateEmailIdentity",
+      "requiredFields": [
+        "domain",
+        "name"
+      ],
+      "properties": [
+        "domain",
+        "name"
+      ]
+    }
+  },
+  {
+    "operationId": "getEmailIdentity",
+    "method": "GET",
+    "path": "/v3/email-identities/{id}",
+    "summary": "Read verification and DNS records",
+    "description": "Read verification and DNS records.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email_broadcast_identity:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "verifyEmailIdentity",
+    "method": "POST",
+    "path": "/v3/email-identities/{id}/verify",
+    "summary": "Recheck sender verification and Mailketing DKIM",
+    "description": "Recheck sender verification and Mailketing DKIM.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email_broadcast_identity:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmails",
+    "method": "GET",
+    "path": "/v3/emails",
+    "summary": "List transactional emails from the last 30 days",
+    "description": "List transactional emails from the last 30 days.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "environment",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "include",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "events"
+          ]
+        }
+      },
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "project_id",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "recipient",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "since",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "until",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "sendEmail",
+    "method": "POST",
+    "path": "/v3/emails",
+    "summary": "Send or schedule a transactional email",
+    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "SendEmail",
+      "requiredFields": [
+        "subject",
+        "to"
+      ],
+      "properties": [
+        "from",
+        "html",
+        "reply_to",
+        "scheduled_at",
+        "subject",
+        "text",
+        "to"
+      ]
+    }
+  },
+  {
+    "operationId": "getEmail",
+    "method": "GET",
+    "path": "/v3/emails/{id}",
+    "summary": "Get a transactional email and its events",
+    "description": "Get a transactional email and its events.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "cancelEmail",
+    "method": "POST",
+    "path": "/v3/emails/{id}/cancel",
+    "summary": "Cancel a scheduled email",
+    "description": "Cancel a scheduled email.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email:cancel"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "sendEmailBatch",
+    "method": "POST",
+    "path": "/v3/emails/batch",
+    "summary": "Submit up to 100 emails atomically",
+    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/send-transactional-email",
+      "description": "Send, simulate and track transactional email."
+    },
+    "tags": [
+      "Transactional Email"
+    ],
+    "scopes": [
+      "email:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "SendEmailBatch",
+      "requiredFields": [
+        "emails"
+      ],
+      "properties": [
+        "emails"
+      ]
+    }
   },
   {
     "operationId": "listFacebookPixels",
