@@ -53,7 +53,7 @@ const checks = [
   },
   {
     name: "Connector developer docs",
-    url: "https://docs.scalev.dev/docs/scalev-mcp-connector",
+    url: "https://dev.scalev.com/docs/scalev-mcp-connector",
     expectStatus: 200,
     expectText: ["Scalev MCP", "https://mcp.scalev.com/mcp"]
   },
