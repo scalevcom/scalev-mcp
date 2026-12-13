@@ -2,11 +2,11 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `fdb519de9928409a0397c3cbbec7a49c913d8e83576ee6d9b73965984eba12a8`
-- Total catalog endpoints: 312
-- Read-only GET endpoints: 145
-- Non-destructive write/action endpoints: 127
-- Destructive write/action endpoints: 40
+- Source OpenAPI SHA-256: `8368ceaca5abe486787709f1610b2c90c861102637bf91f6116233a7e2cd446f`
+- Total catalog endpoints: 302
+- Read-only GET endpoints: 140
+- Non-destructive write/action endpoints: 125
+- Destructive write/action endpoints: 37
 
 ## Submission Posture
 
@@ -31,7 +31,6 @@ Generated from `src/generated/v3Catalog.ts`.
 | Business Customers | 7 |
 | Landing Pages | 7 |
 | Business Stores | 5 |
-| Transactional Email | 5 |
 | Storefront Setup | 4 |
 | WhatsApp Integrations | 4 |
 | Business Users | 3 |
@@ -53,9 +52,6 @@ Generated from `src/generated/v3Catalog.ts`.
 | DELETE | `/v3/course-sections/{uuid}` | `deleteCourseSection` | Delete a course section |
 | DELETE | `/v3/customers/{customer_id}/addresses/{id}` | `deleteBusinessCustomerAddress` | Delete a business customer address |
 | DELETE | `/v3/discount-codes/{id}` | `deleteDiscountCode` | Delete a discount code |
-| POST | `/v3/emails` | `sendEmail` | Send or schedule a transactional email |
-| POST | `/v3/emails/{id}/cancel` | `cancelEmail` | Cancel a scheduled email |
-| POST | `/v3/emails/batch` | `sendEmailBatch` | Submit up to 100 emails atomically |
 | DELETE | `/v3/fb-pixels/{id}` | `deleteFacebookPixel` | Delete a Facebook pixel |
 | DELETE | `/v3/google-ads/destinations/{id}` | `disableGoogleAdsDestination` | Disable a Google Ads destination |
 | DELETE | `/v3/gtm/{id}` | `deleteGtmContainer` | Delete a Google Tag Manager container |

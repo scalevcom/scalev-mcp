@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "fdb519de9928409a0397c3cbbec7a49c913d8e83576ee6d9b73965984eba12a8";
+export const V3_CATALOG_SOURCE_SHA256 = "8368ceaca5abe486787709f1610b2c90c861102637bf91f6116233a7e2cd446f";
 
 export const V3_ENDPOINTS = [
   {
@@ -1274,7 +1274,7 @@ export const V3_ENDPOINTS = [
     "summary": "List contactable checkout intents",
     "description": "Requires the `checkout_intent:list` scope. Returns only intents with a valid normalized email or phone for the selected business. Use status=abandoned for recovery work. Active means activity within 15 minutes; abandoned means unfinished and idle at least 15 minutes; completed means an order was created. Resumed intents can become active again. Uses cursor pagination ordered by the selected timestamp and intent ID.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/checkout-intents",
+      "url": "https://dev.scalev.com/docs/checkout-intents",
       "description": "Capture and recover unfinished checkouts."
     },
     "tags": [
@@ -1427,7 +1427,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get a contactable checkout intent",
     "description": "Requires the `checkout_intent:read` scope. Returns a contactable intent belonging to the selected business, including captured fields, item snapshots, safe attribution and a recovery URL when available. recovery_url and recovery_url_expires_at are null for completed intents or a missing or untrusted source URL. Recovery URLs are customer capabilities; protect them as customer data.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/checkout-intents",
+      "url": "https://dev.scalev.com/docs/checkout-intents",
       "description": "Capture and recover unfinished checkouts."
     },
     "tags": [
@@ -1463,7 +1463,7 @@ export const V3_ENDPOINTS = [
     "summary": "Send a checkout intent follow-up email",
     "description": "Requires the `checkout_intent:follow_up` scope. Queues one personalized email for a contactable intent with a captured customer email. Active, abandoned, and completed intents are accepted. Returns after enqueueing, before delivery. Repeated requests return 409 after an email was already queued. The store email identity and configured Reply-To rules apply.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/checkout-intents",
+      "url": "https://dev.scalev.com/docs/checkout-intents",
       "description": "Capture and recover unfinished checkouts."
     },
     "tags": [
@@ -1775,7 +1775,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get customer privacy settings",
     "description": "Requires business:read. Returns the authenticated business's consent-required country lists, current revision, supported country codes and read-only compatibility metadata. Country lists independently control store statistics and marketing consent requirements. Countries absent from a list do not require consent for that category.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/customer-privacy-settings",
+      "url": "https://dev.scalev.com/docs/customer-privacy-settings",
       "description": "Configure consent requirements by country."
     },
     "tags": [
@@ -1801,7 +1801,7 @@ export const V3_ENDPOINTS = [
     "summary": "Update customer privacy settings",
     "description": "Requires business:update. Send only revision and both complete country lists. Updates are optimistic: fetch the current settings, submit that revision, and refetch on 409 before reconciling changes. Valid codes are normalized to sorted unique lists. Saving increments revision, records an administrative audit and schedules invalidation of affected cached public pages/configuration across the business's domains. Cache propagation is asynchronous; success is not a guarantee that every edge has already refreshed. Do not echo the whole GET response or send owner-acceptance metadata.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/customer-privacy-settings",
+      "url": "https://dev.scalev.com/docs/customer-privacy-settings",
       "description": "Configure consent requirements by country."
     },
     "tags": [
@@ -2512,555 +2512,6 @@ export const V3_ENDPOINTS = [
       }
     ],
     "queryParams": []
-  },
-  {
-    "operationId": "listEmailEvents",
-    "method": "GET",
-    "path": "/v3/email-events",
-    "summary": "Read email events in ascending order",
-    "description": "Read email events in ascending order.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email_event:list"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [
-      {
-        "name": "after_id",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      },
-      {
-        "name": "environment",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "next_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the next page.",
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "page_size",
-        "in": "query",
-        "required": false,
-        "description": "Cursor page size.",
-        "schema": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      {
-        "name": "previous_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the previous page.",
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "project_id",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      },
-      {
-        "name": "recipient",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "since",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "date-time"
-        }
-      },
-      {
-        "name": "until",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "date-time"
-        }
-      }
-    ]
-  },
-  {
-    "operationId": "listEmailIdentities",
-    "method": "GET",
-    "path": "/v3/email-identities",
-    "summary": "List business sender identities shared with Mailev",
-    "description": "List business sender identities shared with Mailev.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email_broadcast_identity:list"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [
-      {
-        "name": "next_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the next page.",
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "page_size",
-        "in": "query",
-        "required": false,
-        "description": "Cursor page size.",
-        "schema": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      {
-        "name": "previous_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the previous page.",
-        "schema": {
-          "type": "string"
-        }
-      }
-    ]
-  },
-  {
-    "operationId": "createEmailIdentity",
-    "method": "POST",
-    "path": "/v3/email-identities",
-    "summary": "Add a business sender domain",
-    "description": "Add a business sender domain.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email_broadcast_identity:create"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [],
-    "requestBody": {
-      "required": true,
-      "contentTypes": [
-        "application/json"
-      ],
-      "schemaRef": "CreateEmailIdentity",
-      "requiredFields": [
-        "domain",
-        "name"
-      ],
-      "properties": [
-        "domain",
-        "name"
-      ]
-    }
-  },
-  {
-    "operationId": "getEmailIdentity",
-    "method": "GET",
-    "path": "/v3/email-identities/{id}",
-    "summary": "Read verification and DNS records",
-    "description": "Read verification and DNS records.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email_broadcast_identity:read"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
-  },
-  {
-    "operationId": "verifyEmailIdentity",
-    "method": "POST",
-    "path": "/v3/email-identities/{id}/verify",
-    "summary": "Recheck sender verification and Mailketing DKIM",
-    "description": "Recheck sender verification and Mailketing DKIM.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email_broadcast_identity:read"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
-  },
-  {
-    "operationId": "listEmails",
-    "method": "GET",
-    "path": "/v3/emails",
-    "summary": "List transactional emails from the last 30 days",
-    "description": "List transactional emails from the last 30 days.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email:list"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [
-      {
-        "name": "environment",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "include",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "enum": [
-            "events"
-          ]
-        }
-      },
-      {
-        "name": "next_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the next page.",
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "page_size",
-        "in": "query",
-        "required": false,
-        "description": "Cursor page size.",
-        "schema": {
-          "type": "integer",
-          "minimum": 1
-        }
-      },
-      {
-        "name": "previous_cursor",
-        "in": "query",
-        "required": false,
-        "description": "Opaque cursor for the previous page.",
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "project_id",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      },
-      {
-        "name": "recipient",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "since",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "date-time"
-        }
-      },
-      {
-        "name": "status",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string"
-        }
-      },
-      {
-        "name": "until",
-        "in": "query",
-        "required": false,
-        "schema": {
-          "type": "string",
-          "format": "date-time"
-        }
-      }
-    ]
-  },
-  {
-    "operationId": "sendEmail",
-    "method": "POST",
-    "path": "/v3/emails",
-    "summary": "Send or schedule a transactional email",
-    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email:send"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": true,
-    "pathParams": [],
-    "queryParams": [],
-    "requestBody": {
-      "required": true,
-      "contentTypes": [
-        "application/json"
-      ],
-      "schemaRef": "SendEmail",
-      "requiredFields": [
-        "subject",
-        "to"
-      ],
-      "properties": [
-        "from",
-        "html",
-        "reply_to",
-        "scheduled_at",
-        "subject",
-        "text",
-        "to"
-      ]
-    }
-  },
-  {
-    "operationId": "getEmail",
-    "method": "GET",
-    "path": "/v3/emails/{id}",
-    "summary": "Get a transactional email and its events",
-    "description": "Get a transactional email and its events.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email:read"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
-  },
-  {
-    "operationId": "cancelEmail",
-    "method": "POST",
-    "path": "/v3/emails/{id}/cancel",
-    "summary": "Cancel a scheduled email",
-    "description": "Cancel a scheduled email.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email:cancel"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": true,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
-  },
-  {
-    "operationId": "sendEmailBatch",
-    "method": "POST",
-    "path": "/v3/emails/batch",
-    "summary": "Submit up to 100 emails atomically",
-    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
-    "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/send-transactional-email",
-      "description": "Send, simulate and track transactional email."
-    },
-    "tags": [
-      "Transactional Email"
-    ],
-    "scopes": [
-      "email:send"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": true,
-    "pathParams": [],
-    "queryParams": [],
-    "requestBody": {
-      "required": true,
-      "contentTypes": [
-        "application/json"
-      ],
-      "schemaRef": "SendEmailBatch",
-      "requiredFields": [
-        "emails"
-      ],
-      "properties": [
-        "emails"
-      ]
-    }
   },
   {
     "operationId": "listFacebookPixels",
@@ -3871,7 +3322,7 @@ export const V3_ENDPOINTS = [
     "summary": "List Apps projects",
     "description": "Lists pilot projects owned by this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -3897,7 +3348,7 @@ export const V3_ENDPOINTS = [
     "summary": "Create an Apps project",
     "description": "Creates a project that members can open in Apps AI or edit with Git. Supply a name of 1 to 100 characters. The pilot allows three active projects per business. In a directory initialized with `scalev init`, create and link the project with ```sh scalev link --name \"Editorial CMS\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -3935,7 +3386,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read an Apps project",
     "description": "Returns the project and its 20 most recent deployments, newest first. Show the linked project and its deployment history with ```sh scalev logs --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -3971,7 +3422,7 @@ export const V3_ENDPOINTS = [
     "summary": "Rename an Apps project or change auto-deploy Preview",
     "description": "Updates the visible project name, auto-deploy Preview, or both. Send only the fields to change. With `auto_preview` on, every new commit on the project's default branch deploys Preview automatically: a push to Scalev Git, a push to the connected GitHub repository, or a commit saved by Apps AI. Production never changes automatically; publish it with a release. Changing `auto_preview` requires both `hosted_app:update` and `hosted_app:deploy`. Renaming needs only `hosted_app:update`. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X PATCH -H \"Authorization: Bearer $SCALEV_API_KEY\" -H 'Content-Type: application/json' --data '{\"name\":\"Editorial CMS\"}' \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4019,7 +3470,7 @@ export const V3_ENDPOINTS = [
     "summary": "Archive an unpublished Apps project",
     "description": "Schedules removal of the serving Preview and archives the project. Unpublish Production first. After unpublishing, archive the chosen project using a restricted API key in SCALEV_API_KEY. ```sh curl --fail-with-body -X DELETE -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4055,7 +3506,7 @@ export const V3_ENDPOINTS = [
     "summary": "Authorize a private artifact upload",
     "description": "Authorize an upload for a bring-your-own-code project with hosted_app:deploy. Send the raw ZIP to the five-minute upload_url with the exact returned headers. Keep the URL and upload_token confidential. Only the two Scalev API requests use the Scalev credential. Complete the upload before requesting a deployment. The CLI requests upload authorization as part of deploying a Preview. ```sh scalev deploy --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4105,7 +3556,7 @@ export const V3_ENDPOINTS = [
     "summary": "Verify and register an uploaded CLI artifact",
     "description": "Submit the upload_token to the same project within 15 minutes of authorization using hosted_app:deploy. Scalev checks the claimed byte count, SHA-256 and ZIP manifest. A 503 can be retried with the same token before expiry. Repeated successful completion returns the same artifact ID. Deployment is a separate action. The CLI sends the ZIP to the authorized storage URL and completes verification before deploying Preview. ```sh scalev deploy --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4153,7 +3604,7 @@ export const V3_ENDPOINTS = [
     "summary": "Upload a CLI artifact",
     "description": "Legacy multipart ZIP with verified SHA-256, up to 20 MiB. New clients use the private artifact upload and completion endpoints. For this legacy endpoint, use a restricted API key and the lowercase SHA-256 digest of artifact.zip. For new deployments, `scalev deploy` uses the signed upload flow. ```sh curl --fail-with-body -X POST -H \"Authorization: Bearer $SCALEV_API_KEY\" -F \"artifact=@artifact.zip\" -F \"sha256=$ARTIFACT_SHA256\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID/artifacts\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4197,7 +3648,7 @@ export const V3_ENDPOINTS = [
     "summary": "Update Preview",
     "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set publish to promote To build an earlier version, pass its `commit` from List versions. It must be on the published history of the default branch, otherwise the request fails with `422 unknown_commit` and nothing is queued. Without `commit` or `artifact_id`, Preview builds the head of the default branch. Build, upload and deploy a Preview from the linked directory. Add `--publish` to promote the same artifact after Preview succeeds. ```sh scalev deploy --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4250,7 +3701,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read a deployment",
     "description": "Read the durable result and any linked promotion ID. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID/deployments/$DEPLOYMENT_ID\" ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4295,7 +3746,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read deployment diagnostics",
     "description": "Returns deployment and runtime diagnostics. From the linked project directory, run ```sh scalev logs --deployment DEPLOYMENT_ID --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4340,7 +3791,7 @@ export const V3_ENDPOINTS = [
     "summary": "Retry a failed deployment",
     "description": "Reconcile the same immutable deployment. Repeat the original command in the same directory with its original idempotency key to resume the same deployment. ```sh scalev deploy --idempotency-key ORIGINAL_OPERATION_KEY --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4393,7 +3844,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read public URL health",
     "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result. From the linked project directory, run ```sh scalev health --env preview --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4441,7 +3892,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read retained server errors",
     "description": "Returns redacted HTTP 5xx responses, console errors and Worker exceptions, including errors during an HTTP 200 response. Use the opaque cursor with the same interval and filters. API keys must explicitly grant hosted_app:logs:read. A row with `partial: true` describes a nested Durable Object call. A later read can return the outer HTTP request under the same ID. Prefer its timestamp, method, path, status and duration, and keep the combined error messages. From the linked project directory, run ```sh scalev logs --env production --range 1h --severity error --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4551,7 +4002,7 @@ export const V3_ENDPOINTS = [
     "summary": "Open a temporary live server log stream",
     "description": "Opens a read-only stream for this project and hosted environment. API keys must explicitly grant `hosted_app:logs:read`. Fetch the returned HTTPS `url` using `Authorization: Bearer <token>` and `Accept: application/x-ndjson`. Keep the session token in memory only. An expired or disconnected stream requires a new session. Each newline-delimited JSON event has a `type`. `ready` opens the stream and may set `sampling_possible` to true, `request` contains a redacted `request` with the same fields as a retained log entry, `gap` reports `reason` (`sampled`, `disconnected`, or `backpressure`), and `end` closes the stream. All HTTP statuses and console levels are eligible. Sampling or interruption can leave gaps. Successful requests without exceptions or console errors are visible live only. Frames can arrive separately for an outer HTTP request and its Durable Object call, in either order. Group requests by `id` before filtering and retain distinct console level/message pairs across frames. A live request with `partial: true` contains only the Durable Object call. When an outer frame arrives, its HTTP metadata takes precedence. Replays may repeat previously received details. Follow new Production requests until you press Ctrl+C. ```sh scalev logs --env production --follow ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4599,7 +4050,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read traffic and Worker CPU",
     "description": "Request counts, HTTP 5xx fraction, response latency, CPU quantiles and measured Production cache outcomes. Time bounds are From the linked project directory, run ```sh scalev metrics --env production --range 24h --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4677,7 +4128,7 @@ export const V3_ENDPOINTS = [
     "summary": "List scheduled jobs",
     "description": "Read code-managed jobs, pause state, next run and projected hosting usage for one environment.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4725,7 +4176,7 @@ export const V3_ENDPOINTS = [
     "summary": "Pause or resume a scheduled job",
     "description": "Changes runtime state only. Pausing is available after a plan downgrade. Resuming requires Apps eligibility and starts at the next occurrence.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4794,7 +4245,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read scheduled job history",
     "description": "Newest first. Seven days of sanitized automatic and manual executions, including removed jobs. Use only one cursor at a time. Detailed output requires hosted_app:logs:read.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4878,7 +4329,7 @@ export const V3_ENDPOINTS = [
     "summary": "Run a scheduled job now",
     "description": "Run once, including while paused. Requires an eligible plan. Each dispatch consumes four shared hosting requests even on failure. Reuse the same key to recover a result within seven days. Never retry uncertain external side effects blindly.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -4947,7 +4398,7 @@ export const V3_ENDPOINTS = [
     "summary": "Authorize one file upload to Preview",
     "description": "Request a grant with the file's name, MIME type, byte count and SHA-256 digest. Then PUT the exact bytes to the returned `url` within five minutes, sending only `Authorization: Bearer <token>`. Keep the token private. The key is `uploads/<sha256>/<name>`, where the name keeps letters, digits, `_`, `.` and `-`, up to 96 characters. A successful PUT returns HTTP 201 with `key`, `size`, `content_type` and `environment` set to `preview`. Bytes that don't match the size or digest return HTTP 400, and an expired token returns HTTP 401. Repeating the same upload is safe. The app reads the key through its server-side `FILES` binding. Uploading changes only Preview storage. It doesn't deploy code or copy the file to Production. From a linked project directory, run ```sh scalev files upload cover.png --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5001,7 +4452,7 @@ export const V3_ENDPOINTS = [
     "summary": "Copy a Preview file to Production",
     "description": "Copies the Preview bytes to the same `FILES` key in Production. Only `uploads/` keys can be copied. Scalev checks the bytes against the digest in the key, so a changed file returns HTTP 409 and must be uploaded again. Retrying is safe. Copying doesn't publish a release. From a linked project directory, run ```sh scalev files copy-to-production KEY --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5049,7 +4500,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read the project's Git remote",
     "description": "Returns the remote and branch to clone and push. Without GitHub, `url` is the Scalev remote `https://repo.scalev.app/git/PROJECT_ID.git` and `branch` is `main`. While a GitHub repository is connected, `url` and `branch` point to GitHub, and pushes to the Scalev remote are rejected with HTTP 403. While GitHub is still connecting, those pushes return HTTP 409; retry once it connects. A push changes neither environment unless `auto_preview` is on, which deploys Preview. Production changes only through a release. Clone the project with the Scalev credential helper configured, or add the remote to an existing checkout: ```sh scalev git clone --project PROJECT_ID scalev git remote add --project PROJECT_ID ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5085,7 +4536,7 @@ export const V3_ENDPOINTS = [
     "summary": "Issue a temporary Git credential",
     "description": "Issues a password for this project's Scalev remote only, valid for 10 minutes, with the username `scalev`. The credential helper that `scalev git clone` and `scalev git remote add` configure calls this endpoint for you. While a GitHub repository is connected, the response holds only the GitHub `url`. Authenticate to GitHub with your own credentials.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5121,7 +4572,7 @@ export const V3_ENDPOINTS = [
     "summary": "Read hosted Preview",
     "description": "Returns the current public Preview URL, its serving deployment, and the latest Preview attempt. Before the first deployment these may be null. Set draft=true to compare the private editor draft with the serving Preview. From the linked project directory, run ```sh scalev preview --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5166,7 +4617,7 @@ export const V3_ENDPOINTS = [
     "summary": "Change Production release",
     "description": "Publish or roll back to the selected successful deployment, or unpublish Production. Publish the exact successful Preview deployment with the following command. To restore an earlier version use `scalev rollback --deployment PREVIOUS_DEPLOYMENT_ID`. Use `scalev unpublish` to take Production offline. ```sh scalev publish --deployment PREVIEW_DEPLOYMENT_ID --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5219,7 +4670,7 @@ export const V3_ENDPOINTS = [
     "summary": "List secret names and configuration status",
     "description": "Returns names and configuration status only. Owners can manage values in the project Settings → Secrets. With Scalev CLI 0.4.0 or later, run ```sh scalev secrets list --json ```",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -5255,7 +4706,7 @@ export const V3_ENDPOINTS = [
     "summary": "List versions",
     "description": "Lists what the project can deploy, newest first: commits on the default branch (the connected GitHub branch, otherwise Scalev Git) and builds uploaded from the CLI. Uploads are placed between commits by time. Each version has `deployment`, its Preview build, or null when it was never deployed. When several builds exist, this is the one an environment serves, otherwise the newest. `live` lists the environments serving that build. Pass `next_cursor` back as `cursor` to read the next page. A page counts from the head it first read, so a new push does not shift later pages.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/deploy-a-hosted-app",
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
     },
     "tags": [
@@ -7698,7 +7149,7 @@ export const V3_ENDPOINTS = [
     "summary": "List landing pages",
     "description": "Business-scoped landing page list. Returns Builder and HTML Mode pages visible to the authenticated business.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7753,7 +7204,7 @@ export const V3_ENDPOINTS = [
     "summary": "Create a landing page",
     "description": "Creates a business-scoped landing page using the same page creation behavior as Landing Page Studio. The request body below documents the HTML Mode payload. To create and publish an HTML Mode page in one call, include `is_published: true` with `page_display`. If `is_published` is omitted or false, the nested `page_display` is saved as an unpublished draft and is not returned as the page's current display; create or pick a page display, then call `PATCH /v3/pages/{id}` with `is_published: true` and `current_page_display_id` to publish it. A saved checkout form initializes an unbound page's `store_id` from `page_display.form_display.store_id`, including unpublished drafts. The store must belong to the same business. An unpublished HTML Checkout draft may be saved before it has a product; creating it published requires at least one `variant_id` or `bundle_price_option_id`. Supported base64 images embedded in `page_display.html_document` are uploaded before the page is created and replaced with CDN URLs; read the saved display for the canonical source. Invalid embedded images return 422 and upload failures return 503. After image replacement, the HTML document must be at most 1 MiB (1,048,576 UTF-8 bytes); a larger document returns 422 before any upload.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7799,7 +7250,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get a landing page",
     "description": "Returns a business-scoped landing page with its current published page display when one is selected.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7835,7 +7286,7 @@ export const V3_ENDPOINTS = [
     "summary": "Update a landing page",
     "description": "Updates business-scoped landing page metadata and publishing state using the same page update behavior as Landing Page Studio. Send `is_published: true` with `current_page_display_id` to publish a page display, or `is_published: false` with `current_page_display_id: null` to unpublish the page. Once assigned, the page's `store_id` cannot be changed or cleared, including by unpublishing or selecting a display without a checkout form. Publishing an HTML Checkout display whose form has no `variant_id` or `bundle_price_option_id` is rejected with 400.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7891,7 +7342,7 @@ export const V3_ENDPOINTS = [
     "summary": "Delete a landing page",
     "description": "Soft-deletes a business-scoped landing page. Builder and HTML Mode pages are both deletable through this endpoint.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7927,7 +7378,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get landing page public view data",
     "description": "Returns the authenticated public rendering payload for a landing page.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -7963,7 +7414,7 @@ export const V3_ENDPOINTS = [
     "summary": "Update landing page tags",
     "description": "Replaces the tags assigned to a landing page.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8013,7 +7464,7 @@ export const V3_ENDPOINTS = [
     "summary": "List landing page displays",
     "description": "Lists saved displays for a landing page.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8078,7 +7529,7 @@ export const V3_ENDPOINTS = [
     "summary": "Create a landing page display",
     "description": "Creates a new display for an existing landing page. The request body below documents the HTML Mode page display payload. Content saves upload supported base64 images embedded in `html_document` and replace them with CDN URLs; use the returned `html_document` as the canonical source. Invalid embedded images return 422, upload failures return 503, and changes made to the page while images were uploading return 409. After image replacement, the HTML document must be at most 1 MiB (1,048,576 UTF-8 bytes); a larger document returns 422 before any upload. Saving the first checkout form initializes an unbound page's `store_id` from `form_display.store_id` immediately, before publication. The store must belong to the same business. An existing page store association is retained and cannot be changed or cleared by later display saves.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8150,7 +7601,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get a landing page display",
     "description": "Returns one saved landing page display.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8195,7 +7646,7 @@ export const V3_ENDPOINTS = [
     "summary": "Delete a landing page display",
     "description": "Deletes one saved landing page display.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8240,7 +7691,7 @@ export const V3_ENDPOINTS = [
     "summary": "Validate a landing page display",
     "description": "Validates the same landing page display payload accepted by create without persisting a page-display record or uploading images. When HTML content is supplied, `html_image_conversion` reports the source size, the projected size after image replacement and the number of unique embedded images. Embedded image and document size errors appear in `validation_errors`.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8312,7 +7763,7 @@ export const V3_ENDPOINTS = [
     "summary": "List simplified landing pages",
     "description": "Business-scoped simplified landing page list using the same page filtering as Landing Page Studio.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -8367,7 +7818,7 @@ export const V3_ENDPOINTS = [
     "summary": "List landing page tags",
     "description": "Lists landing page tags visible to the authenticated business.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/landing-pages-api",
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
       "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
     },
     "tags": [
@@ -11498,7 +10949,7 @@ export const V3_ENDPOINTS = [
     "summary": "List subscriptions",
     "description": "Requires the `order:list` scope. Lists the subscriptions that customers hold on the selected business's recurring products, newest first. These are the business's own customers' subscriptions, not the business's Scalev plan. Each row carries the customer, the store and the subscribed items with their variant; match subscription_items[].variant.unique_id to a plan in your own system. A filter takes one value or several separated by commas, and filters combine with AND. Uses cursor pagination ordered by subscription ID.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/subscriptions-overview",
+      "url": "https://dev.scalev.com/docs/subscriptions-overview",
       "description": "How subscriptions work."
     },
     "tags": [
@@ -11590,7 +11041,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get a subscription",
     "description": "Requires the `order:read` scope. Returns one subscription of the selected business with its items, its five most recent completed or confirmed actions, and the latest renewal order with its due date when one exists. Read it after a webhook event when you need the current state rather than the state at the time of the event.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/subscriptions-overview",
+      "url": "https://dev.scalev.com/docs/subscriptions-overview",
       "description": "How subscriptions work."
     },
     "tags": [
@@ -11627,7 +11078,7 @@ export const V3_ENDPOINTS = [
     "summary": "Cancel a subscription at period end",
     "description": "Requires the `order:update` scope. Schedules an active subscription to stop when the period the customer has already bought ends. The status stays active until then, is_cancel_at_period_end becomes true and canceled_at holds the time the subscription stops. An unpaid renewal order is canceled and no new one is created. The subscription.canceled webhook event is sent when the subscription actually stops, not when this request succeeds. Use the resume operation to undo the request before that time. Takes no request body.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/subscriptions-overview",
+      "url": "https://dev.scalev.com/docs/subscriptions-overview",
       "description": "How subscriptions work."
     },
     "tags": [
@@ -11664,7 +11115,7 @@ export const V3_ENDPOINTS = [
     "summary": "Resume a subscription set to stop",
     "description": "Requires the `order:update` scope. Undoes a cancellation that has not taken effect yet. The subscription must be active with is_cancel_at_period_end true. Both is_cancel_at_period_end and canceled_at are cleared, and the subscription renews as usual again. A subscription that has already stopped or expired cannot be resumed; the customer has to subscribe again. Takes no request body.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/subscriptions-overview",
+      "url": "https://dev.scalev.com/docs/subscriptions-overview",
       "description": "How subscriptions work."
     },
     "tags": [
@@ -13879,7 +13330,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get advertising click breakdowns",
     "description": "Groups recorded click-ID evidence, independently from UTM tags. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14053,7 +13504,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get audience breakdowns",
     "description": "Device and approximate location breakdowns with privacy-suppressed region, city and map data. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14213,7 +13664,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get conversion summary",
     "description": "Page-view counts and orders paid during the selected date range, split into matched and unattributed payments. This differs from the originating-page-view cohort in order-funnel. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14373,7 +13824,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get measured visit engagement",
     "description": "Visible-time averages and measurement coverage. Missing measurements return null averages rather than implying zero time. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14533,7 +13984,7 @@ export const V3_ENDPOINTS = [
     "summary": "List analytics entity scope options",
     "description": "Lists flat IDs and names for landing pages, products or bundle price options, including inactive records with retained history. No operational page/product/bundle-list permission is required. Uses real keyset pagination, newest first, with at most 25 rows per page. Cursors bind the business, resource, type where applicable, and normalized search. Legacy page, cursor, last_id and anchor_id parameters are unsupported. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14613,7 +14064,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get a page-entry session funnel",
     "description": "Requires entity_type, legacy page_id, or page_path; entity_id is optional. Follows sessions whose first page view matches the focus, with paid_sessions reported separately from navigation steps. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14784,7 +14235,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get navigation around a page surface",
     "description": "Requires entity_type, legacy page_id, or page_path. entity_type alone is a valid focus; entity_id optionally narrows its owner. Entity and page_path focus combine. Returns immediate inbound and outbound neighbours without deleting them from the session. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -14944,7 +14395,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get navigation transitions",
     "description": "Page-view transition edges with distinct edge and source-node sessions. Neighbours are sequenced before entity/path focus is applied. No focus is required. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15104,7 +14555,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get the checkout page-view order funnel",
     "description": "Counts eligible checkout page views, views with linked orders, views with linked paid orders, and distinct linked orders. Later creation/payment can update the original view cohort. Missing links and unknown eligibility are not reconstructed from operational orders. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15264,7 +14715,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get top pages",
     "description": "Ranked host/path pairs within the selected scope. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15424,7 +14875,7 @@ export const V3_ENDPOINTS = [
     "summary": "List analytics payment-link scope options",
     "description": "Lists protected payment-link scope identifiers, owning store IDs, creation times and generic labels. Never returns raw payment-link UUIDs, public capabilities, order/customer data, amounts or payment status. Options cover up to five years of operational history. Uses real keyset pagination, newest first, with at most 25 rows per page. Cursors bind the business, resource, type where applicable, and normalized search. Legacy page, cursor, last_id and anchor_id parameters are unsupported. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15490,7 +14941,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get visits and revenue by source",
     "description": "Dates and filters select an originating page-view cohort. Visit attribution is first_touch; checkout attribution and linked paid-order earnings are last_touch, including later payments within retained history. Amounts use payment snapshots with historical current-order fallback, are grouped by currency, and can be unavailable. More than 100,000 linked paid orders returns 400; narrow the date range. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15666,7 +15117,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get traffic sources",
     "description": "Visit attribution grouped by the selected UTM dimension. Preserve special bucket kinds and null unavailable metrics. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15842,7 +15293,7 @@ export const V3_ENDPOINTS = [
     "summary": "List analytics store scope options",
     "description": "Lists store IDs and names, including inactive stores, without requiring store:list. Use store identities for store_home, cart, checkout, order_detail, order_success and order_invoice surfaces. Uses real keyset pagination, newest first, with at most 25 rows per page. Cursors bind the business, resource, type where applicable, and normalized search. Legacy page, cursor, last_id and anchor_id parameters are unsupported. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
@@ -15908,7 +15359,7 @@ export const V3_ENDPOINTS = [
     "summary": "Get web traffic over time",
     "description": "Daily page views, identified visitors and sessions with independent range totals. Daily identity counts are not additive. Requires web_analytics:read. The authenticated credential determines the business; no business_id override is accepted. Reporting and scope-option calls share a 600-request/hour limit per API key or OAuth installation, in addition to the normal burst and hourly limits. Responses contain recorded analytics, which may be lower than actual traffic because of consent choices, self-traffic exclusion, blockers, and unavailable attribution.",
     "externalDocs": {
-      "url": "https://docs.scalev.dev/docs/web-analytics",
+      "url": "https://dev.scalev.com/docs/web-analytics",
       "description": "Read the Web Analytics guide."
     },
     "tags": [
