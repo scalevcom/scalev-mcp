@@ -7,6 +7,7 @@ export interface BusinessV3Request {
   method: BusinessV3Method;
   path: string;
   businessUniqueId?: string;
+  idempotencyKey?: string;
   body?: unknown;
 }
 
@@ -88,6 +89,16 @@ export async function scalevApiBusinessRequest<T>(
   const headers: Record<string, string> = {
     authorization: `Bearer ${auth.token}`
   };
+
+  const sendsEmail = method === "POST" && ["/v3/emails", "/v3/emails/batch"].includes(request.path.split("?")[0]);
+  if (sendsEmail) {
+    if (!request.idempotencyKey || !/^[!-~]{1,128}$/.test(request.idempotencyKey)) {
+      throw new Error("Email sends require a stable top-level idempotency_key");
+    }
+    headers["Idempotency-Key"] = request.idempotencyKey;
+  } else if (request.idempotencyKey !== undefined) {
+    throw new Error("idempotency_key is only supported for email sends");
+  }
 
   const init: RequestInit = { method, headers };
 
