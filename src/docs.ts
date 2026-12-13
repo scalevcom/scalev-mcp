@@ -153,7 +153,10 @@ function normalize(value: string | undefined): string {
 }
 
 function normalizeUrl(value: string | undefined): string {
-  return (value || "").replace(/\/+$/, "").toLowerCase();
+  return (value || "")
+    .replace(/\/+$/, "")
+    .toLowerCase()
+    .replace(/^https:\/\/docs\.scalev\.dev\/docs\//, "https://dev.scalev.com/docs/");
 }
 
 function clampLimit(limit: number | undefined): number {

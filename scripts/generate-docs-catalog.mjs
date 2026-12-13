@@ -38,11 +38,11 @@ for (const category of await readOrder("docs/_order.yaml")) {
       slug,
       nav_group: category,
       nav_path: ["Guide", category],
-      url: `https://docs.scalev.dev/docs/${slug}`,
+      url: `https://dev.scalev.com/docs/${slug}`,
       source,
       source_sha256: sourceSha256,
       hint: `Scalev Developers doc: Guide / ${category} / ${title}.`,
-      content: body.replace(/\]\(\/docs\//g, "](https://docs.scalev.dev/docs/").trim()
+      content: body.replace(/\]\(\/docs\//g, "](https://dev.scalev.com/docs/").trim()
     });
   }
 }
