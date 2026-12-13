@@ -166,7 +166,7 @@ describe("Scalev MCP tools", () => {
         method: "GET", execution_tool: "get", read_only: true, is_destructive: false,
         scopes: ["web_analytics:read"]
       });
-      expect(endpoint.docs_url).toMatch(/^https:\/\/docs\.scalev\.dev\/docs\/web-analytics/);
+      expect(endpoint.docs_url).toMatch(/^https:\/\/dev\.scalev\.com\/docs\/web-analytics/);
       expect(getDocs({ topic: endpoint.docs_topic }).data[0].url).toBe(endpoint.docs_url);
     }
 
@@ -324,7 +324,7 @@ describe("Scalev MCP tools", () => {
     const createLandingPage = createPage.data.find((endpoint) => endpoint.operation_id === "createLandingPage");
     expect(createLandingPage?.execution_tool).toBe("execute_safe");
     expect(createLandingPage?.is_destructive).toBe(false);
-    expect(createLandingPage?.docs_url).toBe("https://docs.scalev.dev/docs/landing-pages-api");
+    expect(createLandingPage?.docs_url).toBe("https://dev.scalev.com/docs/landing-pages-api");
     expect(createLandingPage?.docs_topic).toBe("landing_pages_api");
     expect(createLandingPage?.docs_hint).toMatch(/Landing Pages API/);
     for (const operationId of ["createLandingPageDisplay", "validateLandingPageDisplay"]) {
@@ -364,7 +364,7 @@ describe("Scalev MCP tools", () => {
   it("reads current developer docs by topic or canonical URL", () => {
     const byTopic = getDocs({ topic: "landing_pages_api" });
     expect(byTopic.data).toHaveLength(1);
-    expect(byTopic.data[0].url).toBe("https://docs.scalev.dev/docs/landing-pages-api");
+    expect(byTopic.data[0].url).toBe("https://dev.scalev.com/docs/landing-pages-api");
     expect(byTopic.data[0]).toMatchObject({
       language: "en",
       slug: "landing-pages-api",
@@ -380,7 +380,9 @@ describe("Scalev MCP tools", () => {
     expect(byTopic.catalog.available_nav_groups).toContain("Storefront");
     expect(byTopic.catalog.available_nav_groups_by_language.en).toContain("Landing pages");
 
-    const byUrl = getDocs({ url: "https://docs.scalev.dev/docs/landing-pages-api/" });
+    const byUrl = getDocs({ url: "https://dev.scalev.com/docs/landing-pages-api/" });
+    const legacy = getDocs({ url: "https://docs.scalev.dev/docs/landing-pages-api/" });
+    expect(legacy.data).toEqual(byUrl.data);
     expect(byUrl.data[0].topic).toBe("landing_pages_api");
 
     const storefront = getDocs({ query: "overview", language: "en", nav_group: "Storefront", limit: 5 });
@@ -394,8 +396,8 @@ describe("Scalev MCP tools", () => {
     expect(webhookGuide.content).toContain("checkout_intent.abandoned");
     expect(webhookGuide.content).toContain("checkout_intent.completed");
     const recoveryGuide = getDocs({ topic: "checkout_intents" }).data[0];
-    expect(recoveryGuide.url).toBe("https://docs.scalev.dev/docs/checkout-intents");
-    expect(recoveryGuide.content).toContain("https://docs.scalev.dev/docs/webhook-events");
+    expect(recoveryGuide.url).toBe("https://dev.scalev.com/docs/checkout-intents");
+    expect(recoveryGuide.content).toContain("https://dev.scalev.com/docs/webhook-events");
   });
 
   it("exposes only merchant checkout intent operations with their scopes", () => {
