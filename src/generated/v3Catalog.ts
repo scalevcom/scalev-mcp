@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "52fcbfbf97519ce000f7ba491bdfc569011f36f72d16df3cf075b721712f74da";
+export const V3_CATALOG_SOURCE_SHA256 = "fdb519de9928409a0397c3cbbec7a49c913d8e83576ee6d9b73965984eba12a8";
 
 export const V3_ENDPOINTS = [
   {
@@ -2910,7 +2910,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/emails",
     "summary": "Send or schedule a transactional email",
-    "description": "Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
     "externalDocs": {
       "url": "https://docs.scalev.dev/docs/send-transactional-email",
       "description": "Send, simulate and track transactional email."
@@ -3028,7 +3028,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/emails/batch",
     "summary": "Submit up to 100 emails atomically",
-    "description": "Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
     "externalDocs": {
       "url": "https://docs.scalev.dev/docs/send-transactional-email",
       "description": "Send, simulate and track transactional email."
