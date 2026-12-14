@@ -48,6 +48,8 @@ const catalogOperationSchema = {
 const executeInputSchema = z
   .object({
     ...catalogOperationSchema,
+    idempotency_key: z.string().regex(/^[!-~]{1,128}$/).optional()
+      .describe("Required for sendEmail and sendEmailBatch. Reuse the same key to retry an identical email request."),
     body: z
       .unknown()
       .optional()

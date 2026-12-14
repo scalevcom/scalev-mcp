@@ -108,6 +108,7 @@ export interface CatalogRequestInput {
   business_unique_id?: string;
   path_params?: Record<string, CatalogPrimitive>;
   query?: Record<string, CatalogQueryValue>;
+  idempotency_key?: string;
   body?: unknown;
 }
 
@@ -205,6 +206,7 @@ function buildExecuteRequest(
       method: resolved.endpoint.method,
       path,
       ...businessSelector(input),
+      ...(input.idempotency_key !== undefined ? {idempotencyKey: input.idempotency_key} : {}),
       body: input.body
     }
   };

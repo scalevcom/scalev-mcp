@@ -171,6 +171,8 @@ function requestBodyMetadata(spec, requestBody) {
 }
 
 function isDestructiveOperation(method, openApiPath, operation) {
+  // External delivery can spend credits and cannot be undone.
+  if (method === "post" && ["/v3/emails", "/v3/emails/batch"].includes(openApiPath)) return true;
   if (method === "delete") return true;
 
   return DESTRUCTIVE_OPERATION_PATTERN.test(

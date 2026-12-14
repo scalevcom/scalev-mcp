@@ -13,6 +13,18 @@ describe("scalevApiUrl", () => {
     vi.unstubAllGlobals();
   });
 
+  it("requires a dedicated key for email sends and forwards no arbitrary headers", async () => {
+    const call = vi.fn().mockResolvedValue(Response.json({id:"email"}));
+    vi.stubGlobal("fetch", call);
+    const auth = { token:"fixture" };
+    const request = {method:"POST" as const, path:"/v3/emails", body:{to:"delivered@scalev.test"}};
+    await expect(scalevApiBusinessRequest(env,auth,request)).rejects.toThrow(/idempotency_key/);
+    await expect(scalevApiBusinessRequest(env,auth,{...request,path:"/v3/pages",idempotencyKey:"abc"})).rejects.toThrow(/only supported/);
+    expect(call).not.toHaveBeenCalled();
+    await scalevApiBusinessRequest(env,auth,{...request,idempotencyKey:"abc"});
+    expect(call.mock.calls[0][1].headers["Idempotency-Key"]).toEqual("abc");
+  });
+
   it("builds /v3 Scalev API URLs", () => {
     const url = scalevApiUrl({ SCALEV_API_BASE_URL: "https://api.scalev.test" }, "/v3/pages");
 

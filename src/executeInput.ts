@@ -10,6 +10,7 @@ const RESERVED_EXECUTE_INPUT_KEYS = new Set([
   "query_parameters",
   "header_params",
   "headers",
+  "idempotency_key",
   "body"
 ]);
 
@@ -42,6 +43,7 @@ function baseExecuteInput(input: ExecuteToolInput): BusinessScopedToolInput {
     query: input.query
   };
 
+  if (input.idempotency_key !== undefined) base.idempotency_key = input.idempotency_key;
   if (input.business_unique_id) {
     base.business_unique_id = input.business_unique_id;
   }
