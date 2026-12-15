@@ -2,7 +2,7 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `f29527d637d6b431ab0713c63cbf0d260660430d418786d8d46b5fb9a01ecf4e`
+- Source OpenAPI SHA-256: `111944f08f93e1de42ee6739eec22eaf6f804888c5d2f01d1e91d00f7fb28145`
 - Total catalog endpoints: 313
 - Read-only GET endpoints: 146
 - Non-destructive write/action endpoints: 127
