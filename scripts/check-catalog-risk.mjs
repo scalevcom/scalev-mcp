@@ -80,11 +80,21 @@ for (const endpoint of endpoints) {
     endpoint.scopes.length === 1 &&
     endpoint.scopes[0] === "web_analytics:read";
 
+  // Reports Volt already deducted. No other Apps endpoint or write can use this exception.
+  const isAppsHostingUsageReport =
+    endpoint.operationId === "getHostedAppsUsage" &&
+    endpoint.method === "GET" &&
+    endpoint.path === "/v3/hosted-apps/usage" &&
+    Array.isArray(endpoint.scopes) &&
+    endpoint.scopes.length === 1 &&
+    endpoint.scopes[0] === "hosted_app:read";
+
   if (
     FINANCIAL_TEXT_PATTERN.test(searchableText) &&
     !FINANCIAL_TEXT_ALLOWLIST.has(endpoint.operationId) &&
     !isDiscountEligibilityUpdate &&
-    !isWebAnalyticsReport
+    !isWebAnalyticsReport &&
+    !isAppsHostingUsageReport
   ) {
     errors.push(`${endpoint.operationId} matches financial-risk text at ${endpoint.method} ${endpoint.path}`);
   }

@@ -208,6 +208,22 @@ describe("Scalev MCP tools", () => {
     }).request).toEqual({ method: "PATCH", path: "/v3/customer-privacy", businessUniqueId: "BIZ123", body });
   });
 
+  it("reads Apps hosting usage for the selected business and links to the billing guide", () => {
+    const operation_id = "getHostedAppsUsage";
+    const entry = searchEndpoints({ scope: "hosted_app:read", limit: 50 }).data
+      .find((endpoint) => endpoint.operation_id === operation_id);
+    expect(entry).toMatchObject({
+      method: "GET", execution_tool: "get", scopes: ["hosted_app:read"], docs_topic: "apps_hosting_billing",
+      query_params: [expect.objectContaining({ name: "month", required: false })]
+    });
+    expect(getDocs({ topic: entry!.docs_topic }).data[0].content).toContain("100,000");
+    const input = { operation_id, business_unique_id: "BIZ123" };
+    expect(buildGetRequest(input).request.path).toBe("/v3/hosted-apps/usage");
+    expect(buildGetRequest({ ...input, query: { month: "2026-11" } }).request).toEqual({
+      method: "GET", path: "/v3/hosted-apps/usage?month=2026-11", businessUniqueId: "BIZ123"
+    });
+  });
+
   it("returns only secret names, configuration state, and the dashboard link", async () => {
     const id = "00000000-0000-4000-8000-000000000001";
     const query = { operation_id: "listHostedAppSecrets", business_unique_id: "BIZ123", path_params: { id } };

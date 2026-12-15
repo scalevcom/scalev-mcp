@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "69e73d81edfc7032d0132f6c11de739c0e73b90c882ca03728c01e2e60e7dcd7";
+export const V3_CATALOG_SOURCE_SHA256 = "f8ccf447a54225555c498bfe25b7b63773880b08a1ce10237d62fae5d729f1eb";
 
 export const V3_ENDPOINTS = [
   {
@@ -5300,6 +5300,43 @@ export const V3_ENDPOINTS = [
           "type": "integer",
           "minimum": 1,
           "maximum": 50
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "getHostedAppsUsage",
+    "method": "GET",
+    "path": "/v3/hosted-apps/usage",
+    "summary": "Read monthly Apps hosting usage and Volt charges",
+    "description": "Read hosting usage for all projects in the selected business with `hosted_app:read`. Each project's hosted Preview and Production share its allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/apps-hosting-billing",
+      "description": "Apps hosting and Volt"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "month",
+        "in": "query",
+        "required": false,
+        "description": "UTC calendar month. Defaults to the current UTC month.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
         }
       }
     ]
