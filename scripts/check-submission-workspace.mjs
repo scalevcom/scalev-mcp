@@ -114,7 +114,7 @@ const requiredFiles = [
     repo: "dev-docs",
     path: "docs/Getting started/scalev-mcp-connector.md",
     snippets: [
-      "Scalev MCP exposes 25 tools",
+      "Scalev MCP exposes 28 tools",
       "https://mcp.scalev.com/mcp",
       "business_unique_id",
       "remote MCP"

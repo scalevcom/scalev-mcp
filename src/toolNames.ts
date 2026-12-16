@@ -1,6 +1,9 @@
 export const SCALEV_TOOL_NAMES = [
   "get_me",
   "get_docs",
+  "list_skills",
+  "get_skill",
+  "get_skill_resource",
   "search",
   "get",
   "execute_safe",

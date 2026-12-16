@@ -54,6 +54,9 @@ sebagai `business_unique_id` tingkat atas ke tool bisnis.
 | --- | --- | --- |
 | `get_me` | Baca | Mengambil identitas token dan bisnis yang terhubung. |
 | `get_docs` | Baca lokal | Membaca dokumentasi developer Scalev yang dibundel tanpa memanggil Scalev API atau mengubah data bisnis. |
+| `list_skills` | Baca lokal | Cari skill resmi Scalev berdasarkan nama atau kata kunci. |
+| `get_skill` | Baca lokal | Baca panduan satu skill dan lihat daftar referensi serta asetnya. |
+| `get_skill_resource` | Baca lokal | Baca satu referensi atau aset menggunakan path yang tercantum. |
 | `search` | Baca lokal | Mencari katalog endpoint `/v3` yang bisa dipakai. |
 | `get` | Baca | Menjalankan satu operasi GET dari katalog. |
 | `execute_safe` | Tulis non-destruktif | Menjalankan operasi non-GET yang tidak destruktif. |
