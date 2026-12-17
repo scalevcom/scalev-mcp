@@ -85,6 +85,9 @@ function isAllowedPath(openApiPath) {
   if (openApiPath.startsWith("/v3/oauth/installation/")) return false;
   if (openApiPath.startsWith("/v3/oauth/billing/")) return false;
   if (openApiPath.startsWith("/v3/developer/oauth-billing/")) return false;
+  // The owner handles private Preview links and verification codes directly.
+  if (openApiPath.endsWith("/preview-access")) return false;
+  if (openApiPath.includes("/custom-phone-verification/") && !openApiPath.endsWith("/check")) return false;
   if (isPaymentSurfacePath(openApiPath)) return false;
   if (openApiPath === "/v3/web-analytics/self-traffic") return false;
   if (openApiPath.startsWith("/v3/public/")) return false;

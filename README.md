@@ -114,7 +114,7 @@ Older clients may still remember a single `execute` tool from an early connector
 
 ## Official skills
 
-Call `list_skills` with an optional `query` such as `checkout`. You can also use the `recommended_skill` name on a matching `search` result. Pass `name` to `get_skill`, then pass its `name`, `version` and one listed `path` to `get_skill_resource`. For example, load `references/checkout.md` from `scalev-landing-pages`. If the version changed, reload the instructions before using another reference.
+Call `list_skills` with an optional `query` such as `checkout`. You can also use the `recommended_skill` name on a matching `search` result. Pass `name` to `get_skill`, then pass its `name`, `version` and one listed `path` to `get_skill_resource`. For example, load `references/checkout.md` from `scalev-pages`. If the version changed, reload the instructions before using another reference.
 
 The landing page and checkout workflow supports HTML Mode only. Builder mode is deprecated. These tools read bundled public files without making network requests or accessing a business's private skill library. Business actions still require the merchant's authorization.
 

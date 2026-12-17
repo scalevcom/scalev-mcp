@@ -4,6 +4,8 @@ import { join } from "node:path";
 const ROOT = process.cwd();
 
 const BLOCKED_PATH_PATTERNS = [
+  /\/preview-access$/u,
+  /\/custom-phone-verification\/(?!check$)/u,
   /^\/v3\/oauth(?:\/|$)/u,
   /^\/v3\/developer\/oauth-billing(?:\/|$)/u,
   /^\/v3\/stores\/\{[^}]+\}\/(?:public|customers)(?:\/|$)/u,

@@ -1,3 +1,4 @@
+import { canonicalSkillName } from "./skillNames";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { SKILLS } from "./generated/skillsCatalog";
@@ -11,7 +12,7 @@ const selector = {
 };
 
 function loadSkill({ name, version }: { name: string; version?: string }) {
-  const skill = SKILLS.find(item => item.name === name);
+  const skill = SKILLS.find(item => canonicalSkillName(item.name) === canonicalSkillName(name));
   if (!skill) throw new Error("Unknown official skill. Use list_skills to discover available names.");
   if (version !== undefined && version !== skill.version) {
     throw new Error("Skill version changed. Call list_skills and reload the current instructions.");
