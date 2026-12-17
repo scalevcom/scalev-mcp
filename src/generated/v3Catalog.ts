@@ -4952,7 +4952,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/preview",
     "summary": "Read hosted Preview",
-    "description": "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The project owner manages access in the dashboard.",
+    "description": "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The app owner manages access in the dashboard.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"

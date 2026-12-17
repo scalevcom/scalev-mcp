@@ -53,7 +53,7 @@ for (const [openApiPath, pathItem] of Object.entries(spec.paths || {})) {
       path: openApiPath,
       summary: operation.summary || fallbackSummary(method, openApiPath),
       description: operation.operationId === "getHostedPreview"
-        ? "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The project owner manages access in the dashboard."
+        ? "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The app owner manages access in the dashboard."
         : cleanText(operation.description),
       externalDocs: externalDocsMetadata(operation, tagExternalDocs),
       tags: asArray(operation.tags).map(String).sort(),
