@@ -651,6 +651,8 @@ describe("Scalev MCP tools", () => {
     expect(paths).not.toContain("/v3/oauth/scopes");
     expect(paths).not.toContain("/v3/oauth/applications/me");
     expect(paths).not.toContain("/v3/me/connected_businesses");
+    expect(paths).not.toContain("/v3/business-users/me/accept-invitation");
+    expect(paths).not.toContain("/v3/business-users/me/deny-invitation");
     expect(paths).not.toContain("/v3/stores/{store_id}/public/items");
     expect(paths).not.toContain("/v3/stores/{store_id}/customers/me");
     for (const path of ["/v3/web-analytics/self-traffic", "/v3/public/e", "/v3/public/privacy/choice", "/v3/public/self-traffic"]) {
