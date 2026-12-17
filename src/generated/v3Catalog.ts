@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "9c88889b07d525fbd83d3ad547625a062fc0f3b5f5390296faca8c9e82cedd1d";
+export const V3_CATALOG_SOURCE_SHA256 = "00c657b50c96e19c0b579b9d32b791bdb2f91d070ea550aaa14ec9bf3a84a531";
 
 export const V3_ENDPOINTS = [
   {
@@ -2497,6 +2497,16 @@ export const V3_ENDPOINTS = [
         }
       },
       {
+        "name": "app_id",
+        "in": "query",
+        "required": false,
+        "description": "Filter by app ID. When sending both app_id and project_id, use the same ID.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
         "name": "environment",
         "in": "query",
         "required": false,
@@ -2536,6 +2546,7 @@ export const V3_ENDPOINTS = [
         "name": "project_id",
         "in": "query",
         "required": false,
+        "description": "Compatibility alias for app_id.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -2763,6 +2774,16 @@ export const V3_ENDPOINTS = [
     "pathParams": [],
     "queryParams": [
       {
+        "name": "app_id",
+        "in": "query",
+        "required": false,
+        "description": "Filter by app ID. When sending both app_id and project_id, use the same ID.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
         "name": "environment",
         "in": "query",
         "required": false,
@@ -2813,6 +2834,7 @@ export const V3_ENDPOINTS = [
         "name": "project_id",
         "in": "query",
         "required": false,
+        "description": "Compatibility alias for app_id.",
         "schema": {
           "type": "string",
           "format": "uuid"
@@ -3882,7 +3904,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}",
     "summary": "Read an app",
-    "description": "Returns the app and its 20 most recent deployments, newest first. Show the linked app and its deployment history with ```sh scalev apps logs --json ```",
+    "description": "Read the app in `app` and its 20 most recent deployments in `deployments`, newest first. Each deployment’s `app_id` matches `app.id`. Show the linked app and its deployment history with ```sh scalev apps get --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -5142,7 +5164,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/usage",
     "summary": "Read monthly Apps hosting usage and Volt charges",
-    "description": "Read hosting usage for all apps in the selected business with `hosted_app:read`. Each app's hosted Preview and Production share its allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
+    "description": "Read hosting usage for all apps in the selected business with `hosted_app:read`. Find each app by `app_id` in the `apps` array. Hosted Preview and Production share the app’s allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/apps-hosting-billing",
       "description": "Apps hosting and Volt"
