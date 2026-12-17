@@ -2,11 +2,11 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `c482077bcc31bc08e6ac60b18d83aa4e831b98bf171f00e8599fec740db5335b`
-- Total catalog endpoints: 311
-- Read-only GET endpoints: 145
-- Non-destructive write/action endpoints: 127
-- Destructive write/action endpoints: 39
+- Source OpenAPI SHA-256: `00228196fe7203189cde2ad8c271c401c04bb6f6bd64a5e69659eab0b673856b`
+- Total catalog endpoints: 314
+- Read-only GET endpoints: 146
+- Non-destructive write/action endpoints: 128
+- Destructive write/action endpoints: 40
 
 ## Submission Posture
 
@@ -26,10 +26,10 @@ Generated from `src/generated/v3Catalog.ts`.
 | WABA | 21 |
 | Orders | 20 |
 | Analytics Setup | 17 |
-| Apps | 14 |
+| Apps | 15 |
 | Business Bundles | 13 |
+| Landing Pages | 8 |
 | Business Customers | 7 |
-| Landing Pages | 7 |
 | Business Stores | 5 |
 | Transactional Email | 5 |
 | Storefront Setup | 4 |
@@ -59,6 +59,7 @@ Generated from `src/generated/v3Catalog.ts`.
 | DELETE | `/v3/fb-pixels/{id}` | `deleteFacebookPixel` | Delete a Facebook pixel |
 | DELETE | `/v3/google-ads/destinations/{id}` | `disableGoogleAdsDestination` | Disable a Google Ads destination |
 | DELETE | `/v3/gtm/{id}` | `deleteGtmContainer` | Delete a Google Tag Manager container |
+| DELETE | `/v3/hosted-apps/{id}` | `archiveHostedApp` | Archive an unpublished Apps project |
 | DELETE | `/v3/kwai-pixels/{id}` | `deleteKwaiPixel` | Delete a SnackVideo pixel |
 | POST | `/v3/orders/{id}/duplicate` | `duplicateOrder` | Duplicate and cancel an order |
 | POST | `/v3/orders/cancel-awb` | `cancelOrderAwb` | Cancel airway bills for orders |
