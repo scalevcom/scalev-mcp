@@ -15,6 +15,8 @@ concurrency:
 jobs:
   sync:
     name: Sync generated catalogs from source repos
+    outputs:
+      skills_changed: ${{ steps.diff.outputs.skills_changed }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -42,6 +44,14 @@ jobs:
           ref: v3
           path: dev-docs
 
+      - name: Checkout official skills
+        uses: actions/checkout@v5
+        with:
+          repository: scalevcom/skills
+          ref: main
+          path: skills
+          persist-credentials: false
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
         with:
@@ -64,7 +74,12 @@ jobs:
       - name: Check generated diff
         id: diff
         run: |
-          if git diff --quiet -- src/generated/v3Catalog.ts src/generated/docsCatalog.ts submission/catalog-surface-report.md; then
+          # A bot push alone does not run Deploy. Let the normal deployment
+          # validate, deploy and persist all three catalogs on skill changes.
+          if ! git diff --quiet -- src/generated/skillsCatalog.ts; then
+            echo "skills_changed=true" >> "$GITHUB_OUTPUT"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif git diff --quiet -- src/generated/v3Catalog.ts src/generated/docsCatalog.ts submission/catalog-surface-report.md; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -90,3 +105,10 @@ jobs:
           git add src/generated/v3Catalog.ts src/generated/docsCatalog.ts submission/catalog-surface-report.md
           git commit -m "Sync generated MCP catalogs"
           git push
+
+  deploy-skills:
+    needs: sync
+    if: github.ref == 'refs/heads/main' && needs.sync.outputs.skills_changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}

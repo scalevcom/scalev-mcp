@@ -1,3 +1,6 @@
+import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { describe, expect, it, vi } from "vitest";
 import { normalizeBusinessSelectorInput } from "../src/businessSelector";
 import {
@@ -48,6 +51,9 @@ describe("Scalev MCP tools", () => {
     expect([...SCALEV_TOOL_NAMES]).toEqual([
       "get_me",
       "get_docs",
+      "list_skills",
+      "get_skill",
+      "get_skill_resource",
       "search",
       "get",
       "execute_safe",
@@ -125,6 +131,58 @@ describe("Scalev MCP tools", () => {
       idempotentHint: true,
       openWorldHint: false
     });
+  });
+
+  it("discovers official skills and loads only the requested release and file without network calls", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "skills-test", version: "1" });
+    const server = createScalevMcpServer(env);
+    const call = async (name: string, args: Record<string, unknown>) =>
+      CallToolResultSchema.parse(await client.callTool({ name, arguments: args }));
+    try {
+      await server.connect(serverTransport);
+      await client.connect(clientTransport);
+      const { tools } = await client.listTools();
+      for (const name of ["list_skills", "get_skill", "get_skill_resource"]) {
+        expect(tools.find(tool => tool.name === name)?.annotations)
+          .toMatchObject({ readOnlyHint: true, openWorldHint: false, destructiveHint: false });
+      }
+      const list = await call("list_skills", {});
+      const skills = list.structuredContent?.data as Array<Record<string, string>>;
+      expect(skills.map(skill => skill.name)).toContain("scalev-apps");
+      const page = skills.find(skill => skill.name === "scalev-landing-pages")!;
+      expect(page.description).toContain("HTML Mode");
+      expect(Object.keys(page).sort()).toEqual(["description", "name", "version"]);
+      expect((await call("list_skills", { query: "checkout" })).structuredContent?.data).toContainEqual(page);
+      const { name, version } = page;
+      const skill = (await call("get_skill", { name, version })).structuredContent!;
+      expect(skill.instructions).toContain("Builder");
+      expect(skill.resources).toContain("references/checkout.md");
+      const read = (path: string) => call("get_skill_resource", { name, version, path });
+      const checkout = (await read("references/checkout.md")).structuredContent!;
+      expect(checkout.content).toContain("variant_ids");
+      expect(checkout.version).toBe(version);
+      const asset = await call("get_skill_resource", { name: "scalev-apps", path: "assets/preview.yml" });
+      expect(asset.structuredContent?.content).toContain("workflow_dispatch");
+      for (const path of ["../scalev-apps/SKILL.md", "references/../SKILL.md", "toString", "https://example.org", "missing"]) {
+        expect((await read(path)).isError).toBe(true);
+      }
+      expect((await call("get_skill", { name: "__proto__" })).isError).toBe(true);
+      const stale = await call("get_skill_resource", { name, path: "references/checkout.md", version: "stale" });
+      expect(stale.isError).toBe(true);
+      expect(JSON.stringify(stale.content)).toContain("version changed");
+      expect(searchEndpoints({ query: "createLandingPage" }).data.find(op => op.operation_id === "createLandingPage"))
+        .toMatchObject({ recommended_skill: name });
+      expect(searchEndpoints({ query: "listHostedApps" }).data.find(op => op.operation_id === "listHostedApps"))
+        .toMatchObject({ recommended_skill: "scalev-apps" });
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+      await client.close();
+      await server.close();
+    }
   });
 
   it("generates a broad business-authenticated v3 endpoint catalog", () => {

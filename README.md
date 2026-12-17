@@ -79,6 +79,9 @@ Call `get_me` first. It returns active connected businesses only. If `connected_
 | --- | --- | --- |
 | `get_me` | Read | Returns token-level identity and connected businesses. |
 | `get_docs` | Local read | Reads bundled Scalev developer docs without calling the Scalev API or changing business data. |
+| `list_skills` | Local read | Discover official skills by name or keyword. |
+| `get_skill` | Local read | Read one workflow and list its available references and assets. |
+| `get_skill_resource` | Local read | Load one resource by its exact relative path. |
 | `search` | Local read | Searches the generated business-authenticated `/v3` catalog. |
 | `get` | Read | Runs one catalog-approved GET operation. |
 | `execute_safe` | Non-destructive write | Runs one non-destructive non-GET catalog operation. |
@@ -108,6 +111,12 @@ OAuth flow, storefront browser, OAuth billing, developer payout, and direct paym
 Dashboard self-traffic exclusions and public browser event/consent collection are also excluded.
 
 Older clients may still remember a single `execute` tool from an early connector build. Refresh the connector tool list and use `execute_safe` or `execute_destructive` according to the `search.execution_tool` value.
+
+## Official skills
+
+Call `list_skills` with an optional `query` such as `checkout`. You can also use the `recommended_skill` name on a matching `search` result. Pass `name` to `get_skill`, then pass its `name`, `version` and one listed `path` to `get_skill_resource`. For example, load `references/checkout.md` from `scalev-landing-pages`. If the version changed, reload the instructions before using another reference.
+
+The landing page and checkout workflow supports HTML Mode only. Builder mode is deprecated. These tools read bundled public files without making network requests or accessing a business's private skill library. Business actions still require the merchant's authorization.
 
 ## Scopes In Plain English
 
@@ -189,6 +198,8 @@ pnpm check:docs-catalog
 ```
 
 When Scalev API business-authenticated `/v3` behavior changes, update the Scalev API backend, `../api-openapi/specs/v3/openapi.yaml`, and the generated catalog in the same work.
+
+The skills catalog comes from `../skills/skills/` in the public `scalevcom/skills` mirror. Run `pnpm generate:skills-catalog` and `pnpm check:skills-catalog`. For paired work, point `SCALEV_SKILLS_DIR` at the source directory containing the individual skill folders. The hourly catalog sync calls Deploy when skill content changes. Every deployment regenerates and tests the bundled catalog before publishing the Worker.
 
 ## Deployment
 

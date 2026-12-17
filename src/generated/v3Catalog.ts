@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "111944f08f93e1de42ee6739eec22eaf6f804888c5d2f01d1e91d00f7fb28145";
+export const V3_CATALOG_SOURCE_SHA256 = "be97d45e3fa6f7371f5f24ef96762d875bb110a7ddcc86fe28baa1ffdd60f1e2";
 
 export const V3_ENDPOINTS = [
   {
@@ -5217,7 +5217,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/secrets",
     "summary": "List secret names and configuration status",
-    "description": "Returns names and configuration status only. Owners can manage values in the project Settings → Secrets. With Scalev CLI 0.4.0 or later, run ```sh scalev secrets list --json ```",
+    "description": "Returns names and configuration status only. Owners can manage values in the project Settings → Secrets. With the latest Scalev CLI, run ```sh scalev secrets list --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"

@@ -5,6 +5,10 @@ on:
     branches:
       - main
   workflow_dispatch:
+  workflow_call:
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN:
+        required: true
 
 permissions:
   contents: write
@@ -41,6 +45,14 @@ jobs:
           ref: v3
           path: dev-docs
 
+      - name: Checkout official skills
+        uses: actions/checkout@v5
+        with:
+          repository: scalevcom/skills
+          ref: main
+          path: skills
+          persist-credentials: false
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v5
         with:
@@ -58,7 +70,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       # Catalogs are deterministic outputs of the sibling api-openapi
-      # and dev-docs repos. If sibling repos changed since the last in-tree
+      # and dev-docs repos and the public skills mirror. If sibling repos changed since the last in-tree
       # catalog commit, we regenerate here so the deploy reflects the
       # latest API and docs surface. The same run that detects drift
       # ALSO validates, deploys, and persists the regenerated catalog
@@ -69,7 +81,7 @@ jobs:
       - name: Detect catalog drift
         id: drift
         run: |
-          if git diff --quiet -- src/generated/v3Catalog.ts src/generated/docsCatalog.ts submission/catalog-surface-report.md; then
+          if git diff --quiet -- src/generated/v3Catalog.ts src/generated/docsCatalog.ts src/generated/skillsCatalog.ts submission/catalog-surface-report.md; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -135,7 +147,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/generated/v3Catalog.ts src/generated/docsCatalog.ts submission/catalog-surface-report.md
+          git add src/generated/v3Catalog.ts src/generated/docsCatalog.ts src/generated/skillsCatalog.ts submission/catalog-surface-report.md
           git commit -m "Sync generated MCP catalogs (auto)"
           git push
           echo "::notice::Regenerated catalog persisted to main."

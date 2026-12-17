@@ -15,6 +15,7 @@ const SCAN_PATHS = [
 const TEXT_EXTENSIONS = new Set([".html", ".json", ".md", ".ts"]);
 const GENERATED_TEXT_FILES = new Set([
   "src/generated/docsCatalog.ts",
+  "src/generated/skillsCatalog.ts",
   "src/generated/v3Catalog.ts",
 ]);
 
