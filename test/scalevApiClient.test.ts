@@ -340,7 +340,7 @@ describe("scalevApiUrl", () => {
       status: 403,
       errorCode: "apps_not_allowed",
       expected:
-        "Scalev API apps_not_allowed (request_id: req_status): this business is below the Basic plan, so Apps projects cannot be created, changed, or deployed. Reads, unpublish, and archive still work. Ask the business owner to upgrade the plan; reconnecting will not help."
+        "Scalev API apps_not_allowed (request_id: req_status): ask the business owner to check Apps access and confirm that the business has an active Lite plan or higher."
     },
     {
       status: 404,

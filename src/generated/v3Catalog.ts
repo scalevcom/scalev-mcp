@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "c493a0b1b72bf648fcc3e65df3318c325ca9606f83447f0aeb2a150292ad32bb";
+export const V3_CATALOG_SOURCE_SHA256 = "9c88889b07d525fbd83d3ad547625a062fc0f3b5f5390296faca8c9e82cedd1d";
 
 export const V3_ENDPOINTS = [
   {
@@ -2859,7 +2859,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/emails",
     "summary": "Send or schedule a transactional email",
-    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "description": "Your business must have Apps enabled. The app ID is optional. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/send-transactional-email",
       "description": "Send, simulate and track transactional email."
@@ -2977,7 +2977,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/emails/batch",
     "summary": "Submit up to 100 emails atomically",
-    "description": "Your business must have Apps enabled. You can send without a project ID. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
+    "description": "Your business must have Apps enabled. The app ID is optional. Supply a stable Idempotency-Key for retries. Each recipient uses one SES credit or 4 Volt unless exempt. Test addresses are free.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/send-transactional-email",
       "description": "Send, simulate and track transactional email."
@@ -3817,8 +3817,8 @@ export const V3_ENDPOINTS = [
     "operationId": "listHostedApps",
     "method": "GET",
     "path": "/v3/hosted-apps",
-    "summary": "List Apps projects",
-    "description": "Lists projects belonging to this business. The authorizing member or API key creator must have `hosted_app:list` in this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
+    "summary": "List apps",
+    "description": "Lists apps belonging to this business. The authorizing member or API key creator must have `hosted_app:list` in this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -3843,8 +3843,8 @@ export const V3_ENDPOINTS = [
     "operationId": "createHostedApp",
     "method": "POST",
     "path": "/v3/hosted-apps",
-    "summary": "Create an Apps project",
-    "description": "Creates a project that members can open in Apps AI or edit with Git. Supply a name of 1 to 100 characters. The pilot allows three active projects per business. In a directory initialized with `scalev apps init`, create and link the project with ```sh scalev apps create --name \"Editorial CMS\" ```",
+    "summary": "Create an app",
+    "description": "Creates an app that members can open in Apps AI or edit with Git. Supply a name of 1 to 100 characters. The pilot allows three active apps per business. In a directory initialized with `scalev apps init`, create and link the app with ```sh scalev apps create --name \"Editorial CMS\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -3881,8 +3881,8 @@ export const V3_ENDPOINTS = [
     "operationId": "getHostedApp",
     "method": "GET",
     "path": "/v3/hosted-apps/{id}",
-    "summary": "Read an Apps project",
-    "description": "Returns the project and its 20 most recent deployments, newest first. Show the linked project and its deployment history with ```sh scalev apps logs --json ```",
+    "summary": "Read an app",
+    "description": "Returns the app and its 20 most recent deployments, newest first. Show the linked app and its deployment history with ```sh scalev apps logs --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -3917,8 +3917,8 @@ export const V3_ENDPOINTS = [
     "operationId": "renameHostedApp",
     "method": "PATCH",
     "path": "/v3/hosted-apps/{id}",
-    "summary": "Rename an Apps project or change auto-deploy Preview",
-    "description": "Updates the visible project name, auto-deploy Preview, or both. Send only the fields to change. With `auto_preview` on, every new commit on the project's default branch deploys Preview automatically: a push to Scalev Git, a push to the connected GitHub repository, or a commit saved by Apps AI. Production never changes automatically; publish it with a release. Changing `auto_preview` requires both `hosted_app:update` and `hosted_app:deploy`. Renaming needs only `hosted_app:update`. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X PATCH -H \"Authorization: Bearer $SCALEV_API_KEY\" -H 'Content-Type: application/json' --data '{\"name\":\"Editorial CMS\"}' \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID\" ```",
+    "summary": "Rename an app or change auto-deploy Preview",
+    "description": "Updates the visible app name, auto-deploy Preview, or both. Send only the fields to change. With `auto_preview` on, every new commit on the app's default branch deploys Preview automatically: a push to Scalev Git, a push to the connected GitHub repository, or a commit saved by Apps AI. Production never changes automatically; publish it with a release. Changing `auto_preview` requires both `hosted_app:update` and `hosted_app:deploy`. Renaming needs only `hosted_app:update`. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X PATCH -H \"Authorization: Bearer $SCALEV_API_KEY\" -H 'Content-Type: application/json' --data '{\"name\":\"Editorial CMS\"}' \"https://api.scalev.com/v3/hosted-apps/$APP_ID\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -3966,7 +3966,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/artifact-uploads",
     "summary": "Authorize a private artifact upload",
-    "description": "Authorize an upload for a bring-your-own-code project with hosted_app:deploy. Send the raw ZIP to the five-minute upload_url with the exact returned headers. Keep the URL and upload_token confidential. Only the two Scalev API requests use the Scalev credential. Complete the upload before requesting a deployment. The CLI requests upload authorization as part of deploying a Preview. ```sh scalev apps deploy --json ```",
+    "description": "Authorize an upload for a bring-your-own-code app with hosted_app:deploy. Send the raw ZIP to the five-minute upload_url with the exact returned headers. Keep the URL and upload_token confidential. Only the two Scalev API requests use the Scalev credential. Complete the upload before requesting a deployment. The CLI requests upload authorization as part of deploying a Preview. ```sh scalev apps deploy --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4016,7 +4016,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/artifact-uploads/complete",
     "summary": "Verify and register an uploaded CLI artifact",
-    "description": "Submit the upload_token to the same project within 15 minutes of authorization using hosted_app:deploy. Scalev checks the claimed byte count, SHA-256 and ZIP manifest. A 503 can be retried with the same token before expiry. Repeated successful completion returns the same artifact ID. Deployment is a separate action. The CLI sends the ZIP to the authorized storage URL and completes verification before deploying Preview. ```sh scalev apps deploy --json ```",
+    "description": "Submit the upload_token to the same app within 15 minutes of authorization using hosted_app:deploy. Scalev checks the claimed byte count, SHA-256 and ZIP manifest. A 503 can be retried with the same token before expiry. Repeated successful completion returns the same artifact ID. Deployment is a separate action. The CLI sends the ZIP to the authorized storage URL and completes verification before deploying Preview. ```sh scalev apps deploy --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4117,7 +4117,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/deployments/{deployment_id}",
     "summary": "Read a deployment",
-    "description": "Read the durable result and any linked promotion ID. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID/deployments/$DEPLOYMENT_ID\" ```",
+    "description": "Read the durable result and any linked promotion ID. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/$APP_ID/deployments/$DEPLOYMENT_ID\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4162,7 +4162,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/deployments/{deployment_id}/diagnostics",
     "summary": "Read deployment diagnostics",
-    "description": "Returns deployment and runtime diagnostics. From the linked project directory, run ```sh scalev apps logs --deployment DEPLOYMENT_ID --json ```",
+    "description": "Returns deployment and runtime diagnostics. From the linked app directory, run ```sh scalev apps logs --deployment DEPLOYMENT_ID --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4260,7 +4260,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/environments/{env}/health",
     "summary": "Read public URL health",
-    "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result. From the linked project directory, run ```sh scalev apps health --env preview --json ```",
+    "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result. From the linked app directory, run ```sh scalev apps health --env preview --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4308,7 +4308,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/environments/{env}/logs",
     "summary": "Read retained server errors",
-    "description": "Returns redacted HTTP 5xx responses, console errors and Worker exceptions, including errors during an HTTP 200 response. Use the opaque cursor with the same interval and filters. API keys must explicitly grant hosted_app:logs:read. A row with `partial: true` describes a nested Durable Object call. A later read can return the outer HTTP request under the same ID. Prefer its timestamp, method, path, status and duration, and keep the combined error messages. From the linked project directory, run ```sh scalev apps logs --env production --range 1h --severity error --json ```",
+    "description": "Returns redacted HTTP 5xx responses, console errors and Worker exceptions, including errors during an HTTP 200 response. Use the opaque cursor with the same interval and filters. API keys must explicitly grant hosted_app:logs:read. A row with `partial: true` describes a nested Durable Object call. A later read can return the outer HTTP request under the same ID. Prefer its timestamp, method, path, status and duration, and keep the combined error messages. From the linked app directory, run ```sh scalev apps logs --env production --range 1h --severity error --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4418,7 +4418,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/environments/{env}/logs/live",
     "summary": "Open a temporary live server log stream",
-    "description": "Opens a read-only stream for this project and hosted environment. API keys must explicitly grant `hosted_app:logs:read`. Fetch the returned HTTPS `url` using `Authorization: Bearer <token>` and `Accept: application/x-ndjson`. Keep the session token in memory only. An expired or disconnected stream requires a new session. Each newline-delimited JSON event has a `type`. `ready` opens the stream and may set `sampling_possible` to true, `request` contains a redacted `request` with the same fields as a retained log entry, `gap` reports `reason` (`sampled`, `disconnected`, or `backpressure`), and `end` closes the stream. All HTTP statuses and console levels are eligible. Sampling or interruption can leave gaps. Successful requests without exceptions or console errors are visible live only. Frames can arrive separately for an outer HTTP request and its Durable Object call, in either order. Group requests by `id` before filtering and retain distinct console level/message pairs across frames. A live request with `partial: true` contains only the Durable Object call. When an outer frame arrives, its HTTP metadata takes precedence. Replays may repeat previously received details. Follow new Production requests until you press Ctrl+C. ```sh scalev apps logs --env production --follow ```",
+    "description": "Opens a read-only stream for this app and hosted environment. API keys must explicitly grant `hosted_app:logs:read`. Fetch the returned HTTPS `url` using `Authorization: Bearer <token>` and `Accept: application/x-ndjson`. Keep the session token in memory only. An expired or disconnected stream requires a new session. Each newline-delimited JSON event has a `type`. `ready` opens the stream and may set `sampling_possible` to true, `request` contains a redacted `request` with the same fields as a retained log entry, `gap` reports `reason` (`sampled`, `disconnected`, or `backpressure`), and `end` closes the stream. All HTTP statuses and console levels are eligible. Sampling or interruption can leave gaps. Successful requests without exceptions or console errors are visible live only. Frames can arrive separately for an outer HTTP request and its Durable Object call, in either order. Group requests by `id` before filtering and retain distinct console level/message pairs across frames. A live request with `partial: true` contains only the Durable Object call. When an outer frame arrives, its HTTP metadata takes precedence. Replays may repeat previously received details. Follow new Production requests until you press Ctrl+C. ```sh scalev apps logs --env production --follow ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4466,7 +4466,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/environments/{env}/metrics",
     "summary": "Read traffic and Worker CPU",
-    "description": "Request counts, HTTP 5xx fraction, response latency, CPU quantiles and measured Production cache outcomes. Time bounds are From the linked project directory, run ```sh scalev apps metrics --env production --range 24h --json ```",
+    "description": "Request counts, HTTP 5xx fraction, response latency, CPU quantiles and measured Production cache outcomes. Time bounds are From the linked app directory, run ```sh scalev apps metrics --env production --range 24h --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4814,7 +4814,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/file-uploads",
     "summary": "Authorize one file upload to Preview",
-    "description": "Request a grant with the file's name, MIME type, byte count and SHA-256 digest. Then PUT the exact bytes to the returned `url` within five minutes, sending only `Authorization: Bearer <token>`. Keep the token private. The key is `uploads/<sha256>/<name>`, where the name keeps letters, digits, `_`, `.` and `-`, up to 96 characters. A successful PUT returns HTTP 201 with `key`, `size`, `content_type` and `environment` set to `preview`. Bytes that don't match the size or digest return HTTP 400, and an expired token returns HTTP 401. Repeating the same upload is safe. The app reads the key through its server-side `FILES` binding. Uploading changes only Preview storage. It doesn't deploy code or copy the file to Production. From a linked project directory, run ```sh scalev apps files upload cover.png --json ```",
+    "description": "Request a grant with the file's name, MIME type, byte count and SHA-256 digest. Then PUT the exact bytes to the returned `url` within five minutes, sending only `Authorization: Bearer <token>`. Keep the token private. The key is `uploads/<sha256>/<name>`, where the name keeps letters, digits, `_`, `.` and `-`, up to 96 characters. A successful PUT returns HTTP 201 with `key`, `size`, `content_type` and `environment` set to `preview`. Bytes that don't match the size or digest return HTTP 400, and an expired token returns HTTP 401. Repeating the same upload is safe. The app reads the key through its server-side `FILES` binding. Uploading changes only Preview storage. It doesn't deploy code or copy the file to Production. From a linked app directory, run ```sh scalev apps files upload cover.png --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4868,7 +4868,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/files/copy-to-production",
     "summary": "Copy a Preview file to Production",
-    "description": "Copies the Preview bytes to the same `FILES` key in Production. Only `uploads/` keys can be copied. Scalev checks the bytes against the digest in the key, so a changed file returns HTTP 409 and must be uploaded again. Retrying is safe. Copying doesn't publish a release. From a linked project directory, run ```sh scalev apps files copy-to-production KEY --json ```",
+    "description": "Copies the Preview bytes to the same `FILES` key in Production. Only `uploads/` keys can be copied. Scalev checks the bytes against the digest in the key, so a changed file returns HTTP 409 and must be uploaded again. Retrying is safe. Copying doesn't publish a release. From a linked app directory, run ```sh scalev apps files copy-to-production KEY --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4915,8 +4915,8 @@ export const V3_ENDPOINTS = [
     "operationId": "getHostedAppGitSource",
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/git",
-    "summary": "Read the project's Git remote",
-    "description": "Returns the remote and branch to clone and push. Without GitHub, `url` is the Scalev remote `https://repo.scalev.app/git/PROJECT_ID.git` and `branch` is `main`. While a GitHub repository is connected, `url` and `branch` point to GitHub, and pushes to the Scalev remote are rejected with HTTP 403. While GitHub is still connecting, those pushes return HTTP 409; retry once it connects. A push changes neither environment unless `auto_preview` is on, which deploys Preview. Production changes only through a release. Clone the project with the Scalev credential helper configured, or add the remote to an existing checkout: ```sh scalev apps git clone --project PROJECT_ID scalev apps git remote add --project PROJECT_ID ```",
+    "summary": "Read the app's Git remote",
+    "description": "Returns the remote and branch to clone and push. When using Scalev Git, `url` is the Scalev remote `https://repo.scalev.app/git/APP_ID.git` and `branch` is `main`. While a GitHub repository is connected, `url` and `branch` point to GitHub, and pushes to the Scalev remote are rejected with HTTP 403. While GitHub is still connecting, those pushes return HTTP 409; retry once it connects. A push changes neither environment unless `auto_preview` is on, which deploys Preview. Production changes only through a release. Clone the app with the Scalev credential helper configured, or add the remote to an existing checkout: ```sh scalev apps git clone --app APP_ID scalev apps git remote add --app APP_ID ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4952,7 +4952,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/preview",
     "summary": "Read hosted Preview",
-    "description": "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The project owner manages access in the dashboard.",
+    "description": "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The app owner manages access in the dashboard.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -5050,7 +5050,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/secrets",
     "summary": "List secret names and configuration status",
-    "description": "Returns names and configuration status only. Members with write permission can manage values in the project Settings → Secrets. With the latest Scalev CLI, run ```sh scalev apps secrets list --json ```",
+    "description": "Returns names and configuration status only. Members with write permission can manage values in the app Settings → Secrets. With the latest Scalev CLI, run ```sh scalev apps secrets list --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -5086,7 +5086,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/versions",
     "summary": "List versions",
-    "description": "Lists what the project can deploy, newest first: commits on the default branch (the connected GitHub branch, otherwise Scalev Git) and builds uploaded from the CLI. Uploads are placed between commits by time. Each version has `deployment`, its Preview build, or null when it was never deployed. When several builds exist, this is the one an environment serves, otherwise the newest. `live` lists the environments serving that build. Pass `next_cursor` back as `cursor` to read the next page. A page counts from the head it first read, so a new push does not shift later pages.",
+    "description": "Lists what the app can deploy, newest first: commits on the default branch (the connected GitHub branch, otherwise Scalev Git) and builds uploaded from the CLI. Uploads are placed between commits by time. Each version has `deployment`, its Preview build, or null when it was never deployed. When several builds exist, this is the one an environment serves, otherwise the newest. `live` lists the environments serving that build. Pass `next_cursor` back as `cursor` to read the next page. A page counts from the head it first read, so a new push does not shift later pages.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -5142,7 +5142,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/usage",
     "summary": "Read monthly Apps hosting usage and Volt charges",
-    "description": "Read hosting usage for all projects in the selected business with `hosted_app:read`. Each project's hosted Preview and Production share its allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
+    "description": "Read hosting usage for all apps in the selected business with `hosted_app:read`. Each app's hosted Preview and Production share its allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/apps-hosting-billing",
       "description": "Apps hosting and Volt"
