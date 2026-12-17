@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "656bd370ff3480c65ead344361b17da61a9d85ea1ba7a54986509f8ee1dad08c";
+export const V3_CATALOG_SOURCE_SHA256 = "df36e82e43439bcc9031221bf1dac074f004f3b4a1f8a38c8da15f8c744a8bf6";
 
 export const V3_ENDPOINTS = [
   {
@@ -1179,57 +1179,6 @@ export const V3_ENDPOINTS = [
       "scalevOAuth"
     ],
     "readOnly": true,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": []
-  },
-  {
-    "operationId": "acceptBusinessInvitation",
-    "method": "POST",
-    "path": "/v3/business-users/me/accept-invitation",
-    "summary": "Accept current business invitation",
-    "description": "Accepts the selected pending business membership for the authenticated caller and returns the verified business-user record.",
-    "tags": [
-      "Business Users"
-    ],
-    "scopes": [],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [],
-    "requestBody": {
-      "required": false,
-      "contentTypes": [
-        "application/json"
-      ],
-      "schemaRef": "AcceptBusinessInvitationRequest",
-      "requiredFields": [],
-      "properties": [
-        "business_phone"
-      ]
-    }
-  },
-  {
-    "operationId": "denyBusinessInvitation",
-    "method": "POST",
-    "path": "/v3/business-users/me/deny-invitation",
-    "summary": "Deny current business invitation",
-    "description": "Deletes the authenticated caller's selected pending business membership. Already accepted memberships cannot be denied.",
-    "tags": [
-      "Business Users"
-    ],
-    "scopes": [],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
     "isDestructive": false,
     "pathParams": [],
     "queryParams": []
@@ -3869,7 +3818,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps",
     "summary": "List Apps projects",
-    "description": "Lists pilot projects owned by this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
+    "description": "Lists projects belonging to this business. The authorizing member or API key creator must have `hosted_app:list` in this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4159,7 +4108,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/deployments",
     "summary": "Update Preview",
-    "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set publish to promote To build an earlier version, pass its `commit` from List versions. It must be on the published history of the default branch, otherwise the request fails with `422 unknown_commit` and nothing is queued. Without `commit` or `artifact_id`, Preview builds the head of the default branch. Build, upload and deploy a Preview from the linked directory. Add `--publish` to promote the same artifact after Preview succeeds. ```sh scalev apps deploy --json ```",
+    "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set `publish` to promote a successful Preview. The member deploying through the CLI must have `hosted_app:deploy` in this business. OAuth and API keys must also allow deployment. To build an earlier version, pass its `commit` from List versions. It must be on the published history of the default branch, otherwise the request fails with `422 unknown_commit` and nothing is queued. Without `commit` or `artifact_id`, Preview builds the head of the default branch. Build, upload and deploy a Preview from the linked directory. Add `--publish` to promote the same artifact after Preview succeeds. ```sh scalev apps deploy --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -5181,7 +5130,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/secrets",
     "summary": "List secret names and configuration status",
-    "description": "Returns names and configuration status only. Owners can manage values in the project Settings → Secrets. With the latest Scalev CLI, run ```sh scalev apps secrets list --json ```",
+    "description": "Returns names and configuration status only. Members with write permission can manage values in the project Settings → Secrets. With the latest Scalev CLI, run ```sh scalev apps secrets list --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"

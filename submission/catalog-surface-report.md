@@ -2,10 +2,10 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `656bd370ff3480c65ead344361b17da61a9d85ea1ba7a54986509f8ee1dad08c`
-- Total catalog endpoints: 313
+- Source OpenAPI SHA-256: `df36e82e43439bcc9031221bf1dac074f004f3b4a1f8a38c8da15f8c744a8bf6`
+- Total catalog endpoints: 311
 - Read-only GET endpoints: 146
-- Non-destructive write/action endpoints: 128
+- Non-destructive write/action endpoints: 126
 - Destructive write/action endpoints: 39
 
 ## Submission Posture
@@ -34,10 +34,10 @@ Generated from `src/generated/v3Catalog.ts`.
 | Transactional Email | 5 |
 | Storefront Setup | 4 |
 | WhatsApp Integrations | 4 |
-| Business Users | 3 |
 | Discounts | 3 |
 | Shipping | 3 |
 | Subscriptions | 2 |
+| Business Users | 1 |
 | Checkout Intents | 1 |
 | Customer Privacy | 1 |
 
