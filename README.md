@@ -114,9 +114,9 @@ Older clients may still remember a single `execute` tool from an early connector
 
 ## Scalev Apps
 
-Use `get_skill` with `name: "scalev-apps"`, then load `references/cli.md` with `get_skill_resource`. Run `scalev auth login` for a general CLI session. In the project folder, `scalev apps setup` lets you choose a business and select or create a project.
+Use `get_skill` with `name: "scalev-apps"`, then load `references/cli.md` with `get_skill_resource`. Run `scalev auth login` for a general CLI session. In the app folder, `scalev apps setup` lets you choose a business and select or create an app.
 
-Use `search` to check scopes and select the connected business. Use `get` with the project ID in `path_params.id`.
+Use `search` to check scopes and select the connected business. Use `get` with the app ID in `path_params.id`.
 
 | Goal | Operation |
 | --- | --- |
