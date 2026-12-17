@@ -91,20 +91,21 @@ const requiredFiles = [
     ]
   },
   {
-    repo: "scalev-fe-app",
-    path: "pages/oauth/authorize.vue",
+    repo: API_LABEL,
+    path: "lib/scalev_api_web/controllers/merchant_auth/screens/consent.html.heex",
     snippets: [
-      "authorizableBusinesses",
-      "selectedBusinessUniqueIds",
-      "scopeGroupLabel",
-      "businessUniqueIds"
+      "@data.authorizable_businesses",
+      'name="businesses[]"',
+      "value={biz.unique_id}",
+      "scope_groups(@data.requested_scopes)",
+      'name="scopes[]"'
     ]
   },
   {
     repo: "scalev-fe-app",
     path: "pages/setting/apps/index.vue",
     snippets: [
-      "No connected apps",
+      "No connected OAuth apps",
       "last_activity_at",
       "revokeAccess",
       "app_logo_url"
