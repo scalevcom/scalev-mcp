@@ -5,7 +5,7 @@ tool before final submission. Do not store bearer tokens, refresh tokens, raw
 request bodies, customer private data, full order payloads, or landing-page
 HTML in this file.
 
-Current status: all 25 tools and 5 negative checks are evidenced. 17 tools and 5 negative checks were captured 2026-05-24; the 8 new direct Landing Pages helper tools added in 0.3.2 were captured 2026-05-25 via reviewer Prompts 4, 5, and 6 against the deployed 0.3.3 Worker.
+The three skill tools await live evidence. The original 25 tools and 5 negative checks have evidence. 17 tools and 5 negative checks were captured 2026-05-24; the 8 new direct Landing Pages helper tools added in 0.3.2 were captured 2026-05-25 via reviewer Prompts 4, 5, and 6 against the deployed 0.3.3 Worker.
 
 ## Evidence Rules
 
@@ -21,6 +21,9 @@ Current status: all 25 tools and 5 negative checks are evidenced. 17 tools and 5
 | --- | --- | --- | --- | --- |
 | `get_me` | Claude and MCP Inspector | Reviewer OAuth connection with at least two connected businesses | Returns token identity and `connected_businesses[]`; no selected business is implied | Captured 2026-05-24 |
 | `get_docs` | MCP Inspector | Bundled docs catalog | Returns Scalev MCP or OAuth docs for a requested topic | Captured 2026-05-24 |
+| `list_skills` | MCP Inspector | Official catalog | Lists names, descriptions and versions only | Pending |
+| `get_skill` | MCP Inspector | scalev-pages | Returns HTML Mode instructions and resource paths | Pending |
+| `get_skill_resource` | MCP Inspector | references/checkout.md | Returns that reference at the requested version | Pending |
 | `search` | MCP Inspector | Generated `/v3` catalog | Returns matching endpoint metadata, docs hints, and `execution_tool` | Captured 2026-05-24 |
 | `get` | MCP Inspector | `listLandingPages` or `listOrders` GET operation | Runs only GET operations and forwards `business_unique_id` as `b_uid` | Captured 2026-05-24 |
 | `execute_safe` | MCP Inspector | Non-destructive update against seeded review data | Runs one safe non-GET operation and refuses a destructive operation | Captured 2026-05-24 |

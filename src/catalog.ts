@@ -1,3 +1,5 @@
+import { canonicalSkillName } from "./skillNames";
+import { SKILLS } from "./generated/skillsCatalog";
 import { V3_CATALOG_SOURCE_SHA256, V3_ENDPOINTS } from "./generated/v3Catalog";
 import { docsTopicForUrl } from "./docs";
 import { normalizeBusinessSelectorInput, type BusinessScopedToolInput } from "./businessSelector";
@@ -76,6 +78,7 @@ export interface EndpointSearchResult {
   docs_url?: string;
   docs_topic?: string;
   docs_hint?: string;
+  recommended_skill?: string;
   tags: string[];
   scopes: string[];
   read_only: boolean;
@@ -372,6 +375,9 @@ function endpointSearchResult(endpoint: V3Endpoint): EndpointSearchResult {
     docs_url: docsUrl,
     docs_topic: docsUrl ? docsTopicForUrl(docsUrl) : undefined,
     docs_hint: endpoint.externalDocs?.description,
+    recommended_skill: SKILLS.find(skill => endpoint.tags.some(tag =>
+      canonicalSkillName(skill.name) === canonicalSkillName("scalev-" + tag.toLowerCase().replaceAll(" ", "-"))
+    ))?.name,
     tags: [...endpoint.tags],
     scopes: [...endpoint.scopes],
     read_only: endpoint.readOnly,

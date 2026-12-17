@@ -5,6 +5,7 @@ import { getDocs } from "./docs";
 import { normalizeExecuteInput } from "./executeInput";
 import { scalevApiBusinessRequest } from "./scalevApiClient";
 import { registerSemanticTools } from "./semanticTools";
+import { registerSkillTools } from "./skills";
 import { toolAnnotations } from "./toolAnnotations";
 import { SCALEV_TOOL_NAMES } from "./toolNames";
 import { currentAuth, runLoggedTool, toolResult } from "./toolRuntime";
@@ -109,12 +110,14 @@ export function createScalevMcpServer(env: Env): McpServer {
     }
   );
 
+  registerSkillTools(server, env);
+
   server.registerTool(
     "search",
     {
       title: "Search Scalev v3 endpoints",
       description:
-        "Searches the local catalog of business-authenticated Scalev API v3 operations for use with get, execute_safe, or execute_destructive. This tool discovers API capabilities only; it does not read or change business records. Results include operation_id, method, execution_tool, path template, required path params, optional query params, request body summary, tags, scopes, whether the operation is read-only, and whether it is destructive. Results can include docs_topic, docs_url, and docs_hint for related get_docs lookups.",
+        "Searches the local catalog of business-authenticated Scalev API v3 operations for use with get, execute_safe, or execute_destructive. This tool discovers API capabilities only; it does not read or change business records. Results include operation_id, method, execution_tool, path template, required path params, optional query params, request body summary, tags, scopes, whether the operation is read-only, and whether it is destructive. Results can include docs_topic, docs_url, and docs_hint for related get_docs lookups. Pass recommended_skill to get_skill for the workflow.",
       inputSchema: {
         query: z
           .string()

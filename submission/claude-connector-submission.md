@@ -23,6 +23,9 @@ Prepared for the Anthropic Claude connector directory submission flow.
 | --- | --- | --- |
 | `get_me` | Get authenticated token identity and connected businesses | Scalev API read |
 | `get_docs` | Read bundled Scalev developer docs | Local read |
+| `list_skills` | Discover official workflows | Local read |
+| `get_skill` | Load one skill and list its resources | Local read |
+| `get_skill_resource` | Read one bundled reference or asset | Local read |
 | `search` | Search the local `/v3` endpoint catalog | Local read |
 | `get` | Run one read-only business-authenticated `/v3` GET operation | Scalev API read |
 | `execute_safe` | Run one non-destructive non-GET `/v3` operation | Non-destructive write |
