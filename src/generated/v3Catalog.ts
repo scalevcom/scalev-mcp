@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "00228196fe7203189cde2ad8c271c401c04bb6f6bd64a5e69659eab0b673856b";
+export const V3_CATALOG_SOURCE_SHA256 = "656bd370ff3480c65ead344361b17da61a9d85ea1ba7a54986509f8ee1dad08c";
 
 export const V3_ENDPOINTS = [
   {
@@ -4011,42 +4011,6 @@ export const V3_ENDPOINTS = [
         "name"
       ]
     }
-  },
-  {
-    "operationId": "archiveHostedApp",
-    "method": "DELETE",
-    "path": "/v3/hosted-apps/{id}",
-    "summary": "Archive an unpublished Apps project",
-    "description": "Schedules removal of the serving Preview and archives the project. Unpublish Production first. After unpublishing, archive the chosen project using a restricted API key in SCALEV_API_KEY. ```sh curl --fail-with-body -X DELETE -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID\" ```",
-    "externalDocs": {
-      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
-      "description": "Deploy and manage an app"
-    },
-    "tags": [
-      "Apps"
-    ],
-    "scopes": [
-      "hosted_app:delete"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": true,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
   },
   {
     "operationId": "createHostedAppArtifactUpload",
