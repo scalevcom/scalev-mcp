@@ -5,6 +5,7 @@ const ROOT = process.cwd();
 
 const BLOCKED_PATH_PATTERNS = [
   /\/preview-access$/u,
+  /^\/v3\/hosted-apps\/\{id\}\/(?:git\/credentials|artifacts)$/u,
   /\/custom-phone-verification\/(?!check$)/u,
   /^\/v3\/oauth(?:\/|$)/u,
   /^\/v3\/developer\/oauth-billing(?:\/|$)/u,

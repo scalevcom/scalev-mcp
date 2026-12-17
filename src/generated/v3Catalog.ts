@@ -4111,50 +4111,6 @@ export const V3_ENDPOINTS = [
     }
   },
   {
-    "operationId": "uploadHostedAppArtifact",
-    "method": "POST",
-    "path": "/v3/hosted-apps/{id}/artifacts",
-    "summary": "Upload a CLI artifact",
-    "description": "Legacy multipart ZIP with verified SHA-256, up to 20 MiB. New clients use the private artifact upload and completion endpoints. For this legacy endpoint, use a restricted API key and the lowercase SHA-256 digest of artifact.zip. For new deployments, `scalev apps deploy` uses the signed upload flow. ```sh curl --fail-with-body -X POST -H \"Authorization: Bearer $SCALEV_API_KEY\" -F \"artifact=@artifact.zip\" -F \"sha256=$ARTIFACT_SHA256\" \"https://api.scalev.com/v3/hosted-apps/$PROJECT_ID/artifacts\" ```",
-    "externalDocs": {
-      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
-      "description": "Deploy and manage an app"
-    },
-    "tags": [
-      "Apps"
-    ],
-    "scopes": [
-      "hosted_app:deploy"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": [],
-    "requestBody": {
-      "required": true,
-      "contentTypes": [
-        "multipart/form-data"
-      ],
-      "requiredFields": [],
-      "properties": []
-    }
-  },
-  {
     "operationId": "deployHostedPreview",
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/deployments",
@@ -5043,47 +4999,11 @@ export const V3_ENDPOINTS = [
     "queryParams": []
   },
   {
-    "operationId": "createHostedAppGitCredential",
-    "method": "POST",
-    "path": "/v3/hosted-apps/{id}/git/credentials",
-    "summary": "Issue a temporary Git credential",
-    "description": "Issues a password for this project's Scalev remote only, valid for 10 minutes, with the username `scalev`. The credential helper that `scalev apps git clone` and `scalev apps git remote add` configure calls this endpoint for you. While a GitHub repository is connected, the response holds only the GitHub `url`. Authenticate to GitHub with your own credentials.",
-    "externalDocs": {
-      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
-      "description": "Deploy and manage an app"
-    },
-    "tags": [
-      "Apps"
-    ],
-    "scopes": [
-      "hosted_app:update"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth",
-      "scalevOAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [
-      {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "string",
-          "format": "uuid"
-        }
-      }
-    ],
-    "queryParams": []
-  },
-  {
     "operationId": "getHostedPreview",
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/preview",
     "summary": "Read hosted Preview",
-    "description": "Returns the current public Preview URL, its serving deployment, and the latest Preview attempt. Before the first deployment these may be null. Set draft=true to compare the private editor draft with the serving Preview. From the linked project directory, run ```sh scalev apps preview --json ```",
+    "description": "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The project owner manages access in the dashboard.",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"

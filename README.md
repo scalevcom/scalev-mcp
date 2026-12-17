@@ -112,6 +112,21 @@ Dashboard self-traffic exclusions and public browser event/consent collection ar
 
 Older clients may still remember a single `execute` tool from an early connector build. Refresh the connector tool list and use `execute_safe` or `execute_destructive` according to the `search.execution_tool` value.
 
+## Scalev Apps
+
+Use `get_skill` with `name: "scalev-apps"`, then load `references/cli.md` with `get_skill_resource`. Run `scalev auth login` for a general CLI session. In the project folder, `scalev apps setup` lets you choose a business and select or create a project.
+
+Use `search` to check scopes and select the connected business. Use `get` with the project ID in `path_params.id`.
+
+| Goal | Operation |
+| --- | --- |
+| Open the password-protected Preview | `getHostedPreview`. Enter the password in the browser. The owner manages sharing in the dashboard. |
+| Inspect a deployment and its diagnostics | `getHostedDeployment` and `getHostedDeploymentDiagnostics` with `deployment_id` |
+| Check the active Git source | `getHostedAppGitSource`. Use `scalev apps git clone` for local Git access. |
+| Inspect scheduled work | `listHostedSchedules` and `listHostedScheduleRuns` for the selected environment |
+
+Use `get_docs` with `build_a_crud_app`, `deploy_a_hosted_app`, `store_app_files` or `schedule_background_jobs` for implementation details. The CLI handles Git credentials and local artifact uploads. For a file, `scalev apps files upload ./cover.png --json` saves it in Preview. The API uses `createHostedAppFileUpload` to authorize the transfer. Copying a file to Production with `copyHostedAppFileToProduction` and publishing a release are separate actions. Ask the owner to confirm each Production change.
+
 ## Official skills
 
 Call `list_skills` with an optional `query` such as `checkout`. You can also use the `recommended_skill` name on a matching `search` result. Pass `name` to `get_skill`, then pass its `name`, `version` and one listed `path` to `get_skill_resource`. For example, load `references/checkout.md` from `scalev-pages`. If the version changed, reload the instructions before using another reference.
