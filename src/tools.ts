@@ -189,12 +189,24 @@ export function createScalevMcpServer(env: Env): McpServer {
           });
         }
 
-        return toolResult({
+        const result = toolResult({
           operation_id: endpoint.operationId,
           method: request.method,
           path: request.path,
           response: response ?? null
         });
+        if (endpoint.operationId === "getHostedPreview" && response && typeof response === "object" && "url" in response && response.url != null) {
+          const project = new URL(request.path, env.SCALEV_API_BASE_URL).pathname.split("/")[3];
+          const url = response.url;
+          const valid = z.string().uuid().safeParse(project).success && typeof url === "string" &&
+            ["", "-dev"].some(suffix => {
+              const origin = `https://preview-${project}${suffix}.scalev.app`;
+              return url === origin || url === origin + "/";
+            });
+          if (!valid) throw new Error("Unexpected Apps Preview URL.");
+          result.content.push({ type: "text", text: `[Open Preview](${url}) and enter the Preview password in your browser.` });
+        }
+        return result;
       });
     }
   );

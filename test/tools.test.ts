@@ -299,6 +299,76 @@ describe("Scalev MCP tools", () => {
     });
   });
 
+  it("keeps hosted Git, file, deployment and schedule operations scoped to the selected project", () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const business_unique_id = "BIZ123";
+    const path_params = { id, env: "preview", name: "daily" };
+    const root = "/v3/hosted-apps/" + id;
+    const deployment_id = "00000000-0000-4000-8000-000000000002";
+    for (const [operation_id, suffix] of [
+      ["getHostedDeployment", ""], ["getHostedDeploymentDiagnostics", "/diagnostics"]
+    ]) {
+      expect(buildGetRequest({ operation_id, business_unique_id, path_params: { id, deployment_id } }).request)
+        .toEqual({ method: "GET", businessUniqueId: business_unique_id, path: root + "/deployments/" + deployment_id + suffix });
+    }
+    expect(buildGetRequest({ operation_id: "getHostedAppGitSource", business_unique_id, path_params: { id } }).request.path)
+      .toBe(root + "/git");
+    expect(buildGetRequest({ operation_id: "listHostedScheduleRuns", business_unique_id, path_params }).request.path)
+      .toBe(root + "/environments/preview/schedules/daily/runs");
+    const body = { idempotency_key: "manual-1" };
+    expect(buildExecuteSafeRequest({ operation_id: "runHostedSchedule", business_unique_id, path_params, body }).request)
+      .toEqual({ method: "POST", businessUniqueId: business_unique_id, path: root + "/environments/preview/schedules/daily/runs", body });
+    for (const [operationId, scope] of [
+      ["listHostedSchedules", "hosted_app:read"], ["updateHostedSchedule", "hosted_app:deploy"],
+      ["createHostedAppFileUpload", "hosted_app:update"], ["copyHostedAppFileToProduction", "hosted_app:deploy"],
+      ["createHostedAppArtifactUpload", "hosted_app:deploy"], ["completeHostedAppArtifactUpload", "hosted_app:deploy"]
+    ]) {
+      expect(V3_ENDPOINTS.find(endpoint => endpoint.operationId === operationId)?.scopes).toEqual([scope]);
+    }
+  });
+
+  it("keeps Git credentials, private share links and binary ZIP uploads in the CLI", () => {
+    for (const operation_id of ["createHostedAppGitCredential", "createHostedPreviewAccess", "uploadHostedAppArtifact"]) {
+      expect(V3_ENDPOINTS.some(endpoint => endpoint.operationId === operation_id)).toBe(false);
+    }
+    for (const suffix of ["git/credentials", "preview-access", "artifacts"]) {
+      const path = "/v3/hosted-apps/00000000-0000-4000-8000-000000000001/" + suffix;
+      for (const build of [buildExecuteSafeRequest, buildExecuteDestructiveRequest]) {
+        expect(() => build({ method: "POST", business_unique_id: "BIZ123", path, body: {} })).toThrow();
+      }
+    }
+  });
+
+  it("links to the password-protected Preview for this project and keeps access details private", async () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const query = { operation_id: "getHostedPreview", business_unique_id: "BIZ123", path_params: { id } };
+    const base = "https://preview-" + id;
+    const sample: { url: string | null; draft_newer: boolean } = { url: null, draft_newer: true };
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json(sample)));
+    try {
+      const server = createScalevMcpServer(env) as unknown as {
+        _registeredTools: Record<string, { handler: (input: typeof query) => Promise<{
+          content: { text: string }[]; structuredContent: unknown;
+        }> }>
+      };
+      const read = () => server._registeredTools.get.handler(query);
+      expect((await read()).content).toHaveLength(1);
+      for (const suffix of [".scalev.app/", "-dev.scalev.app"]) {
+        sample.url = base + suffix;
+        const result = await read();
+        expect(result.structuredContent).toMatchObject({ operation_id: query.operation_id, response: sample });
+        expect(result.content[1].text).toContain("[Open Preview](" + sample.url + ")");
+        expect(result.content[1].text).toMatch(/password/i);
+      }
+      for (const url of [base + ".scalev.app/?password=sample", base + ".scalev.app.example", base.replace(/1$/, "2") + ".scalev.app"]) {
+        sample.url = url;
+        await expect(read()).rejects.toThrow(/^Unexpected Apps Preview URL\.$/);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("returns only secret names, configuration state, and the dashboard link", async () => {
     const id = "00000000-0000-4000-8000-000000000001";
     const query = { operation_id: "listHostedAppSecrets", business_unique_id: "BIZ123", path_params: { id } };
@@ -581,6 +651,8 @@ describe("Scalev MCP tools", () => {
     expect(paths).not.toContain("/v3/oauth/scopes");
     expect(paths).not.toContain("/v3/oauth/applications/me");
     expect(paths).not.toContain("/v3/me/connected_businesses");
+    expect(paths).not.toContain("/v3/business-users/me/accept-invitation");
+    expect(paths).not.toContain("/v3/business-users/me/deny-invitation");
     expect(paths).not.toContain("/v3/stores/{store_id}/public/items");
     expect(paths).not.toContain("/v3/stores/{store_id}/customers/me");
     for (const path of ["/v3/web-analytics/self-traffic", "/v3/public/e", "/v3/public/privacy/choice", "/v3/public/self-traffic"]) {

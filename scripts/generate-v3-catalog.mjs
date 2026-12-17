@@ -37,7 +37,7 @@ for (const [openApiPath, pathItem] of Object.entries(spec.paths || {})) {
   if (!isAllowedPath(openApiPath)) continue;
 
   for (const method of METHODS) {
-    // Agents can check names. Key entry, rotation, and deletion belong to the owner.
+    // Agents can check names. Members manage secret values directly.
     if (method !== "get" && /^\/v3\/hosted-apps\/\{id\}\/secrets(?:\/|$)/.test(openApiPath)) continue;
     const operation = pathItem?.[method];
     if (!operation || !isBusinessAuthenticated(operation, pathItem, spec)) continue;
@@ -52,7 +52,9 @@ for (const [openApiPath, pathItem] of Object.entries(spec.paths || {})) {
       method: method.toUpperCase(),
       path: openApiPath,
       summary: operation.summary || fallbackSummary(method, openApiPath),
-      description: cleanText(operation.description),
+      description: operation.operationId === "getHostedPreview"
+        ? "Read the password-protected Preview URL, serving deployment and latest attempt. Use draft=true to compare the editor draft. The project owner manages access in the dashboard."
+        : cleanText(operation.description),
       externalDocs: externalDocsMetadata(operation, tagExternalDocs),
       tags: asArray(operation.tags).map(String).sort(),
       scopes: unique([...oauthScopes(operation, pathItem, spec), ...documentedScopes(operation)]).sort(),
@@ -81,12 +83,17 @@ function isAllowedPath(openApiPath) {
   if (!openApiPath.startsWith("/v3/")) return false;
   if (openApiPath === "/v3/me") return false;
   if (openApiPath === "/v3/me/connected_businesses") return false;
+  // Pending memberships cannot authorize the OAuth session used by MCP.
+  if (openApiPath === "/v3/business-users/me/accept-invitation" || openApiPath === "/v3/business-users/me/deny-invitation") return false;
   if (OAUTH_FLOW_PATHS.has(openApiPath)) return false;
   if (openApiPath.startsWith("/v3/oauth/installation/")) return false;
   if (openApiPath.startsWith("/v3/oauth/billing/")) return false;
   if (openApiPath.startsWith("/v3/developer/oauth-billing/")) return false;
-  // The owner handles private Preview links and verification codes directly.
+  // Members handle private Preview links and verification codes directly.
   if (openApiPath.endsWith("/preview-access")) return false;
+  // The CLI handles temporary Git credentials and multipart ZIP transfers locally.
+  if (openApiPath === "/v3/hosted-apps/{id}/git/credentials") return false;
+  if (openApiPath === "/v3/hosted-apps/{id}/artifacts") return false;
   if (openApiPath.includes("/custom-phone-verification/") && !openApiPath.endsWith("/check")) return false;
   if (isPaymentSurfacePath(openApiPath)) return false;
   if (openApiPath === "/v3/web-analytics/self-traffic") return false;
