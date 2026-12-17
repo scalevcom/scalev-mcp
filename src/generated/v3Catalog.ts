@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "c3a9d98fe18bd05d7dee5b93e3053b55be6007fb549dcb2e5a32c77b1945ccec";
+export const V3_CATALOG_SOURCE_SHA256 = "00228196fe7203189cde2ad8c271c401c04bb6f6bd64a5e69659eab0b673856b";
 
 export const V3_ENDPOINTS = [
   {
@@ -8040,6 +8040,54 @@ export const V3_ENDPOINTS = [
       ],
       "properties": [
         "tags"
+      ]
+    }
+  },
+  {
+    "operationId": "checkLandingPagePhone",
+    "method": "POST",
+    "path": "/v3/pages/{page_id}/custom-phone-verification/check",
+    "summary": "Check landing page phone verification",
+    "description": "Return the verification status for the custom WhatsApp number without sending a message. Supply custom_phone or current_page_display_id. Omit both to use the current display.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/landing-pages-api",
+      "description": "Read the Landing Pages API guide before creating or publishing HTML Mode pages."
+    },
+    "tags": [
+      "Landing Pages"
+    ],
+    "scopes": [
+      "page:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "page_id",
+        "in": "path",
+        "required": true,
+        "description": "Numeric Scalev landing page ID.",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": false,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [],
+      "properties": [
+        "after_submit_event",
+        "current_page_display_id",
+        "custom_phone"
       ]
     }
   },

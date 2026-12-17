@@ -152,12 +152,20 @@ describe("Scalev MCP tools", () => {
       const list = await call("list_skills", {});
       const skills = list.structuredContent?.data as Array<Record<string, string>>;
       expect(skills.map(skill => skill.name)).toContain("scalev-apps");
-      const page = skills.find(skill => skill.name === "scalev-landing-pages")!;
+      const pages = skills.filter(skill => ["scalev-pages", "scalev-landing-pages"].includes(skill.name));
+      expect(pages).toHaveLength(1);
+      const [page] = pages;
       expect(page.description).toContain("HTML Mode");
       expect(Object.keys(page).sort()).toEqual(["description", "name", "version"]);
       expect((await call("list_skills", { query: "checkout" })).structuredContent?.data).toContainEqual(page);
       const { name, version } = page;
       const skill = (await call("get_skill", { name, version })).structuredContent!;
+      for (const alias of ["scalev-pages", "scalev-landing-pages"]) {
+        expect((await call("get_skill", { name: alias, version })).structuredContent).toEqual(skill);
+        expect((await call("get_skill_resource", { name: alias, version, path: "references/cli.md" })).structuredContent)
+          .toMatchObject({ name, version });
+        expect((await call("get_skill", { name: alias, version: "stale" })).isError).toBe(true);
+      }
       expect(skill.instructions).toContain("Builder");
       expect(skill.resources).toContain("references/checkout.md");
       const read = (path: string) => call("get_skill_resource", { name, version, path });
@@ -182,6 +190,15 @@ describe("Scalev MCP tools", () => {
       vi.unstubAllGlobals();
       await client.close();
       await server.close();
+    }
+  });
+
+  it("keeps private Preview credentials and OTPs out of MCP", () => {
+    for (const endpoint of V3_ENDPOINTS) {
+      expect(endpoint.path).not.toMatch(/\/preview-access$|\/custom-phone-verification\/(?:otp|reverse-otp)/);
+    }
+    for (const endpoint of V3_ENDPOINTS.filter(entry => entry.path.includes("/custom-phone-verification/"))) {
+      expect(endpoint).toMatchObject({ operationId: "checkLandingPagePhone", scopes: ["page:update"], method: "POST" });
     }
   });
 
@@ -409,7 +426,8 @@ describe("Scalev MCP tools", () => {
     const landingPageOperations = searchEndpoints({ tag: "Landing Pages", limit: 50 }).data.map(
       (endpoint) => endpoint.operation_id
     );
-    expect(landingPageOperations).toHaveLength(14);
+    const phoneChecks = landingPageOperations.filter(id => id === "checkLandingPagePhone");
+    expect(landingPageOperations).toHaveLength(14 + phoneChecks.length);
     expect(landingPageOperations).toEqual(
       expect.arrayContaining([
         "listLandingPages",

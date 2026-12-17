@@ -1,3 +1,4 @@
+import { canonicalSkillName } from "./skillNames";
 import { SKILLS } from "./generated/skillsCatalog";
 import { V3_CATALOG_SOURCE_SHA256, V3_ENDPOINTS } from "./generated/v3Catalog";
 import { docsTopicForUrl } from "./docs";
@@ -375,7 +376,7 @@ function endpointSearchResult(endpoint: V3Endpoint): EndpointSearchResult {
     docs_topic: docsUrl ? docsTopicForUrl(docsUrl) : undefined,
     docs_hint: endpoint.externalDocs?.description,
     recommended_skill: SKILLS.find(skill => endpoint.tags.some(tag =>
-      skill.name === "scalev-" + tag.toLowerCase().replaceAll(" ", "-")
+      canonicalSkillName(skill.name) === canonicalSkillName("scalev-" + tag.toLowerCase().replaceAll(" ", "-"))
     ))?.name,
     tags: [...endpoint.tags],
     scopes: [...endpoint.scopes],
