@@ -2,7 +2,7 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `31e27bc79cd7dceae3ac392872310e5afcdd170614e83ea5a9561f48988d190a`
+- Source OpenAPI SHA-256: `84405145f41a5a9c4c9edfc364ac76fa572850501f885028514f8c79eb1e3604`
 - Total catalog endpoints: 309
 - Read-only GET endpoints: 146
 - Non-destructive write/action endpoints: 124
@@ -14,7 +14,7 @@ Generated from `src/generated/v3Catalog.ts`.
 - Generic catalog tools remain available for approved business-authenticated `/v3` coverage.
 - `search` returns `execution_tool`, so write calls are split between `execute_safe` and `execute_destructive`.
 - Destructive operations require the destructive tool annotation and are rejected by `execute_safe`.
-- OAuth flow, storefront browser, OAuth billing, developer payout, and direct payment-gateway routes are excluded by generation and runtime checks.
+- OAuth flow, storefront browser, and direct payment-gateway routes are excluded by generation and runtime checks.
 - Web Analytics reporting uses `get` with `web_analytics:read`; customer privacy settings use `get` or `execute_safe` with the corresponding business scope. Dashboard self-traffic and public browser collection routes are excluded.
 - Scalev API remains the authority for OAuth token validation, selected-business authorization, scopes, audit logs, and rate limits.
 

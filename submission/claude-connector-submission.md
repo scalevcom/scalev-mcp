@@ -149,7 +149,7 @@ Final reviewer credentials and business unique ids:
 - `execute_safe` is a non-destructive write/action tool. It is not described as read-only or risk-free.
 - The generated catalog snapshot currently contains 223 approved business-authenticated `/v3` endpoints: 98 read-only GET endpoints, 94 non-destructive write/action endpoints, and 31 destructive write/action endpoints. Keep `submission/catalog-surface-report.md` attached or ready for reviewer questions about breadth.
 - Claude-visible semantic tools cover the full public Landing Pages operation set plus the focused Orders review workflow. Generic catalog tools are retained for broader approved `/v3` coverage and are guarded by generated `execution_tool` routing plus wrong-tool rejection.
-- OAuth billing, developer payout, and direct payment-gateway endpoints are excluded from the generated MCP catalog and blocked at the runtime transport boundary.
+- Direct payment-gateway endpoints are excluded from the generated MCP catalog and blocked at the runtime transport boundary.
 - Write tools advise Claude to consult `search` metadata and `get_docs` before constructing request bodies.
 - All business behavior is enforced in the Scalev API; the Worker is a protocol boundary and bearer-token forwarder.
 - `wait_for_completion` is intentionally deferred until the Scalev API exposes a durable completion/status API for write operations; adding it in the Worker alone would be endpoint-specific guessing.

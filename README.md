@@ -107,7 +107,7 @@ Call `get_me` first. It returns active connected businesses only. If `connected_
 | `get_order_statistics` | Read | Returns aggregated order statistics for the business (totals, revenue, optional time and dimensional breakdowns). |
 
 `search` returns `execution_tool` as `get`, `execute_safe`, or `execute_destructive`. Use that value. The Worker rejects safe/destructive mismatches.
-OAuth flow, storefront browser, OAuth billing, developer payout, and direct payment-gateway endpoints are intentionally excluded from the generated MCP catalog.
+OAuth flow, storefront browser, and direct payment-gateway endpoints are intentionally excluded from the generated MCP catalog.
 Dashboard self-traffic exclusions and public browser event/consent collection are also excluded.
 
 Older clients may still remember a single `execute` tool from an early connector build. Refresh the connector tool list and use `execute_safe` or `execute_destructive` according to the `search.execution_tool` value.

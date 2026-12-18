@@ -40,7 +40,7 @@ This memo covers the connector Worker at `https://mcp.scalev.com/mcp` and the Sc
 - `get_me` returns token identity and connected business summaries so Claude can ask the user to choose the correct business.
 - Business-scoped tools require top-level `business_unique_id` when a token is connected to multiple businesses.
 - Friendly error mapping avoids echoing raw Scalev API payloads to Claude, and thrown MCP error objects keep only safe status plus Scalev API `error_code` telemetry.
-- OAuth billing, developer payout, and direct payment-gateway endpoints are excluded from the generated MCP catalog and blocked by runtime path checks.
+- Direct payment-gateway endpoints are excluded from the generated MCP catalog and blocked by runtime path checks.
 - Connector setup and reviewer prompts are documented in English and Indonesian README files.
 - The stretch `wait_for_completion` control is deferred until the Scalev API exposes a durable write-completion/status API. The Worker does not invent completion semantics from endpoint-specific guesses.
 

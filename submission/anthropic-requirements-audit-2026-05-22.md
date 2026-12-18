@@ -45,7 +45,7 @@ Sources checked:
 | Plain remote MCP screenshots | Plain remote MCP does not require MCP Apps carousel assets. Reviewer evidence screenshots are kept under `assets/reviewer-evidence/`. |
 | Allowed link URIs | Submission notes omit allowed link URIs because the connector does not expose `ui/open-link`; `scripts/check-submission-package.mjs` scans source/test/config files and fails if open-link support appears without updating the submission package. |
 | API ownership | The connector Worker forwards to first-party Scalev API `/v3` only. |
-| No unsupported financial-transfer surface | The exposed semantic tools cover Landing Pages and Orders. The order tools do not transfer money or financial assets. The catalog generator, catalog-risk check, the Scalev API client wrapper, and tests exclude OAuth billing, developer payout, and direct payment-gateway routes from generic catalog execution. |
+| No unsupported financial-transfer surface | The exposed semantic tools cover Landing Pages and Orders. The order tools do not transfer money or financial assets. The catalog generator, catalog-risk check, the Scalev API client wrapper, and tests exclude direct payment-gateway routes from generic catalog execution. |
 
 ## Submission Readiness Status (2026-05-25)
 

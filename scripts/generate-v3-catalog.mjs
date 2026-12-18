@@ -87,8 +87,6 @@ function isAllowedPath(openApiPath) {
   if (openApiPath === "/v3/business-users/me/accept-invitation" || openApiPath === "/v3/business-users/me/deny-invitation") return false;
   if (OAUTH_FLOW_PATHS.has(openApiPath)) return false;
   if (openApiPath.startsWith("/v3/oauth/installation/")) return false;
-  if (openApiPath.startsWith("/v3/oauth/billing/")) return false;
-  if (openApiPath.startsWith("/v3/developer/oauth-billing/")) return false;
   // Members handle private Preview links and verification codes directly.
   if (openApiPath.endsWith("/preview-access")) return false;
   // The CLI handles temporary Git credentials and multipart ZIP transfers locally.
