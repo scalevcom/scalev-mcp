@@ -84,7 +84,7 @@ sebagai `business_unique_id` tingkat atas ke tool bisnis.
 `search` mengembalikan `execution_tool` berupa `get`, `execute_safe`, atau
 `execute_destructive`. Gunakan nilai itu. Worker akan menolak jika tool aman dan
 destruktif tertukar.
-Endpoint OAuth flow, storefront browser, OAuth billing, developer payout, dan
+Endpoint OAuth flow, storefront browser, dan
 direct payment-gateway sengaja dikeluarkan dari katalog MCP yang dihasilkan.
 Endpoint pengecualian trafik sendiri dari dashboard serta pengiriman event dan
 persetujuan pengunjung dari browser juga tidak tersedia melalui MCP.

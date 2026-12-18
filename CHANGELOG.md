@@ -67,7 +67,7 @@
 - Tightened review-risk checks for allowed-link URI omission and made tool descriptions more declarative.
 - Added a logging privacy check that enforces central no-PII MCP logging.
 - Kept raw Scalev API error payloads off thrown MCP error objects while preserving safe `error_code` telemetry.
-- Excluded OAuth billing, developer payout, and direct payment-gateway endpoints from generated MCP catalog execution.
+- Excluded direct payment-gateway endpoints from generated MCP catalog execution.
 - Added a catalog risk check to keep financial-transfer and OAuth flow surfaces out of generic MCP catalog execution.
 - Added a generated catalog surface report for read/write/destructive endpoint review evidence.
 - Tightened live readiness checks for HSTS preload, allowed Claude Origin behavior, and `status.scalev.com`.

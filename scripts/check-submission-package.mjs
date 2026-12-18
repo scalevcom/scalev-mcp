@@ -203,8 +203,6 @@ for (const snippet of REQUIRED_WRANGLER_SNIPPETS) {
 
 const generatedV3Catalog = readText("src/generated/v3Catalog.ts");
 for (const blockedCatalogPath of [
-  "/v3/oauth/billing/",
-  "/v3/developer/oauth-billing/",
   "/v3/orders/{id}/check-payment",
   "/v3/orders/{id}/check-settlement",
   "/v3/orders/{id}/payment",

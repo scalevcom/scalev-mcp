@@ -35,7 +35,7 @@ Review-risk mitigations already implemented:
 
 - `execute_safe` and `execute_destructive` are split by generated `isDestructive` metadata; wrong-tool calls are refused before any Scalev API request is sent.
 - `search` returns the required execution tool for each catalog entry, plus docs hints for request shaping.
-- OAuth flow, storefront browser, OAuth billing, developer payout, and direct payment-gateway routes are excluded from the generated catalog and blocked again at runtime.
+- OAuth flow, storefront browser, and direct payment-gateway routes are excluded from the generated catalog and blocked again at runtime.
 - The semantic tools cover the full public Landing Pages operation set plus the intended first-review Orders workflows; the generic tools are retained for broader approved `/v3` coverage.
 - Every tool has `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, and `openWorldHint` annotations.
 - Worker/Sentry logs are restricted to request id, tool name, operation id, status, and Scalev API `error_code`; tokens, request bodies, customer data, order data, and landing page payloads are not logged.

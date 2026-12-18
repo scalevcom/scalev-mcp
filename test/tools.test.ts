@@ -662,13 +662,6 @@ describe("Scalev MCP tools", () => {
     }
   });
 
-  it("keeps OAuth billing and developer payout routes out of search", () => {
-    const paths = V3_ENDPOINTS.map((endpoint) => endpoint.path);
-
-    expect(paths.some((path) => path.startsWith("/v3/oauth/billing/"))).toBe(false);
-    expect(paths.some((path) => path.startsWith("/v3/developer/oauth-billing/"))).toBe(false);
-  });
-
   it("keeps direct payment routes out of search", () => {
     const paths = V3_ENDPOINTS.map((endpoint) => endpoint.path);
 

@@ -8,7 +8,6 @@ const BLOCKED_PATH_PATTERNS = [
   /^\/v3\/hosted-apps\/\{id\}\/(?:git\/credentials|artifacts)$/u,
   /\/custom-phone-verification\/(?!check$)/u,
   /^\/v3\/oauth(?:\/|$)/u,
-  /^\/v3\/developer\/oauth-billing(?:\/|$)/u,
   /^\/v3\/stores\/\{[^}]+\}\/(?:public|customers)(?:\/|$)/u,
   /^\/v3\/orders\/\{[^}]+\}\/(?:check-payment|check-settlement|payment)$/u,
   /^\/v3\/orders\/pg-reference-id(?:s|\/|$)/u,

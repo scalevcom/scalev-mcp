@@ -451,14 +451,6 @@ describe("scalevApiUrl", () => {
     ).toThrow(/OAuth flow/);
 
     expect(() =>
-      scalevApiBusinessUrl({ SCALEV_API_BASE_URL: "https://api.scalev.test" }, "/v3/oauth/billing/refunds")
-    ).toThrow(/OAuth billing/);
-
-    expect(() =>
-      scalevApiBusinessUrl({ SCALEV_API_BASE_URL: "https://api.scalev.test" }, "/v3/developer/oauth-billing/withdrawals")
-    ).toThrow(/OAuth billing/);
-
-    expect(() =>
       scalevApiBusinessUrl({ SCALEV_API_BASE_URL: "https://api.scalev.test" }, "/v3/orders/123/payment")
     ).toThrow(/payment routes/);
 

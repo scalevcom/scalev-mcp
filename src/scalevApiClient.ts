@@ -52,10 +52,6 @@ export function scalevApiBusinessUrl(env: Pick<Env, "SCALEV_API_BASE_URL">, path
     throw new Error(`Scalev OAuth flow routes are not exposed through execute: ${pathname}`);
   }
 
-  if (isOAuthBillingPath(pathname)) {
-    throw new Error(`Scalev OAuth billing routes are not exposed through execute: ${pathname}`);
-  }
-
   if (isPaymentSurfacePath(pathname)) {
     throw new Error(`Scalev payment routes are not exposed through execute: ${pathname}`);
   }
@@ -129,10 +125,6 @@ function isOAuthFlowPath(pathname: string): boolean {
     pathname === "/v3/oauth/introspect" ||
     pathname.startsWith("/v3/oauth/installation/")
   );
-}
-
-function isOAuthBillingPath(pathname: string): boolean {
-  return pathname.startsWith("/v3/oauth/billing/") || pathname.startsWith("/v3/developer/oauth-billing/");
 }
 
 function isPaymentSurfacePath(pathname: string): boolean {
