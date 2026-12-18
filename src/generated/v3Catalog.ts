@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "00c657b50c96e19c0b579b9d32b791bdb2f91d070ea550aaa14ec9bf3a84a531";
+export const V3_CATALOG_SOURCE_SHA256 = "31e27bc79cd7dceae3ac392872310e5afcdd170614e83ea5a9561f48988d190a";
 
 export const V3_ENDPOINTS = [
   {
@@ -5163,8 +5163,8 @@ export const V3_ENDPOINTS = [
     "operationId": "getHostedAppsUsage",
     "method": "GET",
     "path": "/v3/hosted-apps/usage",
-    "summary": "Read monthly Apps hosting usage and Volt charges",
-    "description": "Read hosting usage for all apps in the selected business with `hosted_app:read`. Find each app by `app_id` in the `apps` array. Hosted Preview and Production share the app’s allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. The current day may be missing until the next day. This report excludes Apps AI editing costs and doesn't return prices or exchange rates. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
+    "summary": "Read Apps hosting rates, monthly usage and Volt charges",
+    "description": "Read hosting usage for all apps in the selected business with `hosted_app:read`. Find each app by `app_id` in the `apps` array. Hosted Preview and Production share the app’s allowances. Monthly counters accumulate over completed UTC days. Storage reflects the latest measured day in the month. Scalev processes the current day after it ends. Apps AI editing is billed separately. `current_prices` gives the current Volt rates for usage above each allowance, even when you request an earlier month. Prices can change daily with the USD/IDR exchange rate. Read `volt` as an exact decimal string for `per` units. Scalev bills requests and writes proportionally, database time by the hour and excess storage by the day's share of a GB-month (1 GB = 1,000,000,000 bytes). For actual deductions use `volt_charged` and `charges`. To see the current rates in the CLI, run `scalev apps usage --json | jq '.current_prices'`. For example, with a restricted API key in `SCALEV_API_KEY`, run ```sh curl --fail-with-body -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps/usage?month=2026-11\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/apps-hosting-billing",
       "description": "Apps hosting and Volt"
