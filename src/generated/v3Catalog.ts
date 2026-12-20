@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "383b9a8d2f916acaa2f86cffa2e04399eaa106c6b0b1187ad183bb516c0c398d";
+export const V3_CATALOG_SOURCE_SHA256 = "94e7fd2e4314dbdf12927f0decb0fcc23b3cdae6147b3a5de7d85ebf8d5dd128";
 
 export const V3_ENDPOINTS = [
   {
@@ -3840,7 +3840,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps",
     "summary": "List apps",
-    "description": "Lists apps belonging to this business. The authorizing member or API key creator must have `hosted_app:list` in this business. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
+    "description": "Lists apps belonging to this business. Restricted keys need `hosted_app:list`. OAuth requires that scope and the authorizing member's matching permission. Using a restricted API key supplied through the SCALEV_API_KEY environment variable, run ```sh curl --fail-with-body -X GET -H \"Authorization: Bearer $SCALEV_API_KEY\" \"https://api.scalev.com/v3/hosted-apps\" ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4086,7 +4086,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/deployments",
     "summary": "Update Preview",
-    "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set `publish` to promote a successful Preview. The member deploying through the CLI must have `hosted_app:deploy` in this business. OAuth and API keys must also allow deployment. To build an earlier version, pass its `commit` from List versions. It must be on the published history of the default branch, otherwise the request fails with `422 unknown_commit` and nothing is queued. Without `commit` or `artifact_id`, Preview builds the head of the default branch. Build, upload and deploy a Preview from the linked directory. Add `--publish` to promote the same artifact after Preview succeeds. ```sh scalev apps deploy --json ```",
+    "description": "Capture the editor snapshot or select the uploaded CLI artifact. Set `publish` to promote a successful Preview. Deployment requires `hosted_app:deploy`. Scalev checks the API key’s current grant or the OAuth grant and authorizing member’s permission. To build an earlier version, pass its `commit` from List versions. It must be on the published history of the default branch, otherwise the request fails with `422 unknown_commit` and nothing is queued. Without `commit` or `artifact_id`, Preview builds the head of the default branch. Build, upload and deploy a Preview from the linked directory. Add `--publish` to promote the same artifact after Preview succeeds. ```sh scalev apps deploy --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4330,7 +4330,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/environments/{env}/logs",
     "summary": "Read retained server errors",
-    "description": "Returns redacted HTTP 5xx responses, console errors and Worker exceptions, including errors during an HTTP 200 response. Use the opaque cursor with the same interval and filters. API keys must explicitly grant hosted_app:logs:read. A row with `partial: true` describes a nested Durable Object call. A later read can return the outer HTTP request under the same ID. Prefer its timestamp, method, path, status and duration, and keep the combined error messages. From the linked app directory, run ```sh scalev apps logs --env production --range 1h --severity error --json ```",
+    "description": "Returns redacted HTTP 5xx responses, console errors and Worker exceptions, including errors during an HTTP 200 response. Use the opaque cursor with the same interval and filters. Restricted API keys must grant hosted_app:logs:read. A row with `partial: true` describes a nested Durable Object call. A later read can return the outer HTTP request under the same ID. Prefer its timestamp, method, path, status and duration, and keep the combined error messages. From the linked app directory, run ```sh scalev apps logs --env production --range 1h --severity error --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
@@ -4440,7 +4440,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/hosted-apps/{id}/environments/{env}/logs/live",
     "summary": "Open a temporary live server log stream",
-    "description": "Opens a read-only stream for this app and hosted environment. API keys must explicitly grant `hosted_app:logs:read`. Fetch the returned HTTPS `url` using `Authorization: Bearer <token>` and `Accept: application/x-ndjson`. Keep the session token in memory only. An expired or disconnected stream requires a new session. Each newline-delimited JSON event has a `type`. `ready` opens the stream and may set `sampling_possible` to true, `request` contains a redacted `request` with the same fields as a retained log entry, `gap` reports `reason` (`sampled`, `disconnected`, or `backpressure`), and `end` closes the stream. All HTTP statuses and console levels are eligible. Sampling or interruption can leave gaps. Successful requests without exceptions or console errors are visible live only. Frames can arrive separately for an outer HTTP request and its Durable Object call, in either order. Group requests by `id` before filtering and retain distinct console level/message pairs across frames. A live request with `partial: true` contains only the Durable Object call. When an outer frame arrives, its HTTP metadata takes precedence. Replays may repeat previously received details. Follow new Production requests until you press Ctrl+C. ```sh scalev apps logs --env production --follow ```",
+    "description": "Opens a read-only stream for this app and hosted environment. Restricted API keys must grant `hosted_app:logs:read`. Fetch the returned HTTPS `url` using `Authorization: Bearer <token>` and `Accept: application/x-ndjson`. Keep the session token in memory only. An expired or disconnected stream requires a new session. Each newline-delimited JSON event has a `type`. `ready` opens the stream and may set `sampling_possible` to true, `request` contains a redacted `request` with the same fields as a retained log entry, `gap` reports `reason` (`sampled`, `disconnected`, or `backpressure`), and `end` closes the stream. All HTTP statuses and console levels are eligible. Sampling or interruption can leave gaps. Successful requests without exceptions or console errors are visible live only. Frames can arrive separately for an outer HTTP request and its Durable Object call, in either order. Group requests by `id` before filtering and retain distinct console level/message pairs across frames. A live request with `partial: true` contains only the Durable Object call. When an outer frame arrives, its HTTP metadata takes precedence. Replays may repeat previously received details. Follow new Production requests until you press Ctrl+C. ```sh scalev apps logs --env production --follow ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
