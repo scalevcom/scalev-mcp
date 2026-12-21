@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "46fa040c1081a03ea4c600dda332aefbeb2bf9c1d492a4c09bd6f7a5f1a23c40";
+export const V3_CATALOG_SOURCE_SHA256 = "2880849d76d24041b12b857fe9f2c818fb33ecff66140889cb31cce85d9a98ff";
 
 export const V3_ENDPOINTS = [
   {
@@ -1476,7 +1476,7 @@ export const V3_ENDPOINTS = [
     "method": "PATCH",
     "path": "/v3/course-contents/{uuid}",
     "summary": "Update a course content item",
-    "description": "Requires the `product:update` scope. Send `is_discussion_active` or `is_email_notification_active` as `true`, `false`, or `null`; `null` resets the module to the variant-level default.",
+    "description": "Requires the `product:update` scope. Use `text` for formatted lesson content, including HTML. Keep titles and task labels in plain text. Set `is_discussion_active` and `is_email_notification_active` with boolean values. Omit either flag to keep its current value.",
     "tags": [
       "Business Products"
     ],
@@ -1584,7 +1584,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/course-sections/{section_uuid}/course-contents",
     "summary": "Create a course content item",
-    "description": "Requires the `product:update` scope.",
+    "description": "Requires the `product:update` scope. Use `text` for formatted lesson content, including HTML. Keep titles and task labels in plain text.",
     "tags": [
       "Business Products"
     ],
