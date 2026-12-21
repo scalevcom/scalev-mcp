@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "2880849d76d24041b12b857fe9f2c818fb33ecff66140889cb31cce85d9a98ff";
+export const V3_CATALOG_SOURCE_SHA256 = "b13a9613a9f09411c49c34bad267780ae9be8587e0fd01caf4d9d1d5681ed196";
 
 export const V3_ENDPOINTS = [
   {
@@ -1812,7 +1812,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/customers",
     "summary": "Create a business customer",
-    "description": "Requires the `customer:create` scope. Supply customer names and tags as plain text.",
+    "description": "Requires the `customer:create` scope. Scalev strips HTML from customer names and tags before saving them.",
     "tags": [
       "Business Customers"
     ],
@@ -2064,7 +2064,7 @@ export const V3_ENDPOINTS = [
     "method": "PATCH",
     "path": "/v3/customers/{id}",
     "summary": "Update a business customer",
-    "description": "Requires the `customer:update` scope. Supply customer names and tags as plain text.",
+    "description": "Requires the `customer:update` scope. Scalev strips HTML from customer names and tags before saving them.",
     "tags": [
       "Business Customers"
     ],
@@ -2103,7 +2103,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/customers/{id}/update-tags",
     "summary": "Update tags on a business customer",
-    "description": "Requires the `customer:update` scope. Supply tags as plain text.",
+    "description": "Requires the `customer:update` scope. Scalev strips HTML from tags before saving them.",
     "tags": [
       "Business Customers"
     ],
@@ -8586,7 +8586,7 @@ export const V3_ENDPOINTS = [
     "method": "POST",
     "path": "/v3/products",
     "summary": "Create a product",
-    "description": "Requires the `product:create` scope. Use plain text for product names and `rich_description` for formatted HTML.",
+    "description": "Requires the `product:create` scope. Scalev strips HTML from product names. Use `rich_description` for formatted HTML.",
     "tags": [
       "Business Products"
     ],
@@ -8665,7 +8665,7 @@ export const V3_ENDPOINTS = [
     "method": "PATCH",
     "path": "/v3/products/{id}",
     "summary": "Update a business product",
-    "description": "Requires the `product:update` scope. Use plain text for product names and `rich_description` for formatted HTML. Variant creation, updates, and deletion must use the dedicated variant endpoints. Product update may change `is_multiple` only through guarded single-active-variant transitions: true to false clears product option names and active variant option values; false to true requires `option1_name` and `option1_value`. Product update may also change option names through `option1_name`, `option2_name`, and `option3_name`; setting an option name to null removes that slot only when active variants have at most one unique value for that option, then moves any higher option names and variant values left to keep option slots contiguous.",
+    "description": "Requires the `product:update` scope. Scalev strips HTML from product names. Use `rich_description` for formatted HTML. Variant creation, updates, and deletion must use the dedicated variant endpoints. Product update may change `is_multiple` only through guarded single-active-variant transitions: true to false clears product option names and active variant option values; false to true requires `option1_name` and `option1_value`. Product update may also change option names through `option1_name`, `option2_name`, and `option3_name`; setting an option name to null removes that slot only when active variants have at most one unique value for that option, then moves any higher option names and variant values left to keep option slots contiguous.",
     "tags": [
       "Business Products"
     ],
