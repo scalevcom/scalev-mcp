@@ -388,7 +388,20 @@ describe("Scalev MCP tools", () => {
       expect(JSON.stringify(result)).not.toContain("synthetic-private-value");
       sample.status = "synthetic-private-value";
       await expect(get()).rejects.toThrow(/^Hosted secret settings are unavailable\.$/);
-      expect(searchEndpoints({ scope: "hosted_app:secrets:production:write" }).data).toEqual([]);
+      const writes = searchEndpoints({ scope: "hosted_app:secrets:production:write" }).data;
+      expect(writes.map(row => row.operation_id).sort()).toEqual([
+        "deleteHostedAppVariable", "setHostedAppProductionVariable", "setHostedAppVariable"
+      ]);
+      expect(writes.find(row => row.operation_id === "deleteHostedAppVariable"))
+        .toMatchObject({ execution_tool: "execute_destructive", is_destructive: true });
+      expect(writes.find(row => row.operation_id === "setHostedAppVariable"))
+        .toMatchObject({ execution_tool: "execute_safe", is_destructive: false });
+      const preview = searchEndpoints({ scope: "hosted_app:secrets:preview:write" }).data;
+      expect(preview.map(row => row.operation_id).sort()).toEqual([
+        "deleteHostedAppVariable", "setHostedAppPreviewVariable", "setHostedAppVariable"
+      ]);
+      expect(searchEndpoints({ query: "listHostedAppVariables" }).data)
+        .toContainEqual(expect.objectContaining({ operation_id: "listHostedAppVariables", execution_tool: "get" }));
     } finally {
       vi.unstubAllGlobals();
     }

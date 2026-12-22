@@ -2,11 +2,11 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `94e7fd2e4314dbdf12927f0decb0fcc23b3cdae6147b3a5de7d85ebf8d5dd128`
-- Total catalog endpoints: 309
-- Read-only GET endpoints: 146
-- Non-destructive write/action endpoints: 124
-- Destructive write/action endpoints: 39
+- Source OpenAPI SHA-256: `29c4381185cb90ce8b073ee9ad4464e526f6e52dd06221825524a099d960c7fe`
+- Total catalog endpoints: 314
+- Read-only GET endpoints: 147
+- Non-destructive write/action endpoints: 127
+- Destructive write/action endpoints: 40
 
 ## Submission Posture
 
@@ -26,8 +26,8 @@ Generated from `src/generated/v3Catalog.ts`.
 | WABA | 21 |
 | Orders | 20 |
 | Analytics Setup | 17 |
+| Apps | 16 |
 | Business Bundles | 13 |
-| Apps | 12 |
 | Landing Pages | 8 |
 | Business Customers | 7 |
 | Business Stores | 5 |
@@ -59,6 +59,7 @@ Generated from `src/generated/v3Catalog.ts`.
 | DELETE | `/v3/fb-pixels/{id}` | `deleteFacebookPixel` | Delete a Facebook pixel |
 | DELETE | `/v3/google-ads/destinations/{id}` | `disableGoogleAdsDestination` | Disable a Google Ads destination |
 | DELETE | `/v3/gtm/{id}` | `deleteGtmContainer` | Delete a Google Tag Manager container |
+| DELETE | `/v3/hosted-apps/{id}/variables/{name}` | `deleteHostedAppVariable` | Delete an app variable in both environments |
 | DELETE | `/v3/kwai-pixels/{id}` | `deleteKwaiPixel` | Delete a SnackVideo pixel |
 | POST | `/v3/orders/{id}/duplicate` | `duplicateOrder` | Duplicate and cancel an order |
 | POST | `/v3/orders/cancel-awb` | `cancelOrderAwb` | Cancel airway bills for orders |

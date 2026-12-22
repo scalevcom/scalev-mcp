@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "94e7fd2e4314dbdf12927f0decb0fcc23b3cdae6147b3a5de7d85ebf8d5dd128";
+export const V3_CATALOG_SOURCE_SHA256 = "29c4381185cb90ce8b073ee9ad4464e526f6e52dd06221825524a099d960c7fe";
 
 export const V3_ENDPOINTS = [
   {
@@ -5102,6 +5102,266 @@ export const V3_ENDPOINTS = [
       }
     ],
     "queryParams": []
+  },
+  {
+    "operationId": "listHostedAppVariables",
+    "method": "GET",
+    "path": "/v3/hosted-apps/{id}/variables",
+    "summary": "List readable app variables",
+    "description": "Values are readable strings. Store and variant values contain unique IDs. Use Secrets for credentials. Each listed scope is required. A resource ID grants no additional permissions.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:secrets:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "setHostedAppVariable",
+    "method": "PUT",
+    "path": "/v3/hosted-apps/{id}/variables/{name}",
+    "summary": "Set a shared variable or two environment values",
+    "description": "Values are readable strings. Store and variant values contain unique IDs. Use Secrets for credentials. Each listed scope is required. A resource ID grants no additional permissions.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:secrets:preview:write",
+      "hosted_app:secrets:production:write"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [],
+      "properties": [
+        "kind",
+        "preview",
+        "production",
+        "revision",
+        "shared"
+      ]
+    }
+  },
+  {
+    "operationId": "deleteHostedAppVariable",
+    "method": "DELETE",
+    "path": "/v3/hosted-apps/{id}/variables/{name}",
+    "summary": "Delete an app variable in both environments",
+    "description": "Values are readable strings. Store and variant values contain unique IDs. Use Secrets for credentials. Each listed scope is required. A resource ID grants no additional permissions.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:secrets:preview:write",
+      "hosted_app:secrets:production:write"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "setHostedAppPreviewVariable",
+    "method": "PUT",
+    "path": "/v3/hosted-apps/{id}/variables/{name}/preview",
+    "summary": "Update an existing Preview variable",
+    "description": "Values are readable strings. Store and variant values contain unique IDs. Use Secrets for credentials. Each listed scope is required. A resource ID grants no additional permissions.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:secrets:preview:write"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "preview"
+      ],
+      "properties": [
+        "kind",
+        "preview",
+        "revision"
+      ]
+    }
+  },
+  {
+    "operationId": "setHostedAppProductionVariable",
+    "method": "PUT",
+    "path": "/v3/hosted-apps/{id}/variables/{name}/production",
+    "summary": "Update an existing Production variable",
+    "description": "Values are readable strings. Store and variant values contain unique IDs. Use Secrets for credentials. Each listed scope is required. A resource ID grants no additional permissions.",
+    "externalDocs": {
+      "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
+      "description": "Deploy and manage an app"
+    },
+    "tags": [
+      "Apps"
+    ],
+    "scopes": [
+      "hosted_app:secrets:production:write"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "name",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "requiredFields": [
+        "production"
+      ],
+      "properties": [
+        "kind",
+        "production",
+        "revision"
+      ]
+    }
   },
   {
     "operationId": "listHostedAppVersions",
