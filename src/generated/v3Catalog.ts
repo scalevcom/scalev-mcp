@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "94e7fd2e4314dbdf12927f0decb0fcc23b3cdae6147b3a5de7d85ebf8d5dd128";
+export const V3_CATALOG_SOURCE_SHA256 = "167bb06ad6f4edd42f596c2ae2e44692a8effce70d64aca179d8edfc41ca08ec";
 
 export const V3_ENDPOINTS = [
   {
@@ -4282,7 +4282,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/hosted-apps/{id}/environments/{env}/health",
     "summary": "Read public URL health",
-    "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result. From the linked app directory, run ```sh scalev apps health --env preview --json ```",
+    "description": "Latest public DNS and HTTPS check, serving identity and signed readiness result. A custom domain that redirects the probe to Cloudflare Access reports `protected` with reason `cloudflare_access`. Sign in to check the app. Only a valid signed readiness response reports `healthy`. From the linked app directory, run ```sh scalev apps health --env preview --json ```",
     "externalDocs": {
       "url": "https://dev.scalev.com/docs/deploy-a-hosted-app",
       "description": "Deploy and manage an app"
