@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "167bb06ad6f4edd42f596c2ae2e44692a8effce70d64aca179d8edfc41ca08ec";
+export const V3_CATALOG_SOURCE_SHA256 = "84834e4a27271d8e857e4491e8f72f2c5499518211fb260cde4cac0bc5e3c501";
 
 export const V3_ENDPOINTS = [
   {
@@ -7030,7 +7030,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders/statistics",
     "summary": "Get order statistics",
-    "description": "Requires the `order:statistics:read` scope. Retrieves descriptive statistics about orders, such as total orders, total revenue, and other aggregated data. Can be filtered using the same parameters as the orders list endpoint.",
+    "description": "Requires the `order:statistics:read` scope. Retrieves descriptive statistics about orders, such as total orders, total revenue, and other aggregated data. Can be filtered using the same parameters as the orders list endpoint. For multiple products in one draft-time window, use GET /v3/orders/statistics/by-product with up to 300 IDs per request. Concurrent product reports share limited capacity and may return 503.",
     "tags": [
       "Orders"
     ],
@@ -7221,7 +7221,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders/statistics/by-product",
     "summary": "Get order counts and gross revenue by product",
-    "description": "Requires the `order:statistics:read` scope. Send up to 300 comma-separated product IDs that share a draft-time window. Each distinct product appears once in input order. Each matching order contributes its full gross revenue once per product, even when it has multiple matching lines or variants. An order with two requested products contributes to both. With status grouping, products without matching orders return an empty results array. Without grouping they return one row with zero count and revenue. Uses the same order visibility and default non-spam filter as order statistics. Additional filter names are rejected.",
+    "description": "Requires the `order:statistics:read` scope. Send up to 300 comma-separated product IDs that share a draft-time window. Each distinct product appears once in input order. Each matching order contributes its full gross revenue once per product, even when it has multiple matching lines or variants. An order with two requested products contributes to both. With status grouping, products without matching orders return an empty results array. Without grouping they return one row with zero count and revenue. Uses the same order visibility and default non-spam filter as order statistics. Additional filter names are rejected. For scheduled reports, send batches sequentially. If reporting capacity is busy, retry the batch with backoff.",
     "tags": [
       "Orders"
     ],
