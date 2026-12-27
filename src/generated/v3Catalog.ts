@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "6334b767ef940ce2a08851737495f76a8e852328113207287a423e5e12acc41c";
+export const V3_CATALOG_SOURCE_SHA256 = "46e05adc67c985da493451a92e4737747616592b250ae29c8d1524114f514da2";
 
 export const V3_ENDPOINTS = [
   {
@@ -10786,12 +10786,12 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/stores/{store_id}/channels",
     "summary": "List channels for a business store",
-    "description": "Requires the `store:list` scope.",
+    "description": "Requires the `store:read` scope.",
     "tags": [
       "Business Stores"
     ],
     "scopes": [
-      "store:list"
+      "store:read"
     ],
     "auth": [
       "apiKeyAuth",
@@ -12076,7 +12076,36 @@ export const V3_ENDPOINTS = [
         }
       }
     ],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
   },
   {
     "operationId": "updateCourseSectionOrders",
@@ -13323,9 +13352,10 @@ export const V3_ENDPOINTS = [
         "name": "anchor_id",
         "in": "query",
         "required": false,
-        "description": "Primary-key ID of a WhatsApp message to center the first page around. Cannot be used with `next_cursor` or `previous_cursor`. If not found in this customer message list, `data` is empty.",
+        "description": "Center the first page on the message with this UUID. Omit `next_cursor` and `previous_cursor` when using `anchor_id`. If the UUID is valid but the message is absent from this list, `data` is empty.",
         "schema": {
-          "type": "string"
+          "type": "string",
+          "format": "uuid"
         }
       },
       {
