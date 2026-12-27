@@ -93,6 +93,9 @@ function isAllowedPath(openApiPath) {
   if (openApiPath === "/v3/hosted-apps/{id}/git/credentials") return false;
   if (openApiPath === "/v3/hosted-apps/{id}/artifacts") return false;
   if (openApiPath.includes("/custom-phone-verification/") && !openApiPath.endsWith("/check")) return false;
+  // Exports include transaction and balance histories and can only be fetched as
+  // binary data by the initiating credential. Keep the whole lifecycle in HTTP clients.
+  if (openApiPath === "/v3/downloads" || openApiPath.startsWith("/v3/downloads/")) return false;
   if (isPaymentSurfacePath(openApiPath)) return false;
   if (openApiPath === "/v3/web-analytics/self-traffic") return false;
   if (openApiPath.startsWith("/v3/public/")) return false;

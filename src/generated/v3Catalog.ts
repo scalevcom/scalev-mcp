@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "84834e4a27271d8e857e4491e8f72f2c5499518211fb260cde4cac0bc5e3c501";
+export const V3_CATALOG_SOURCE_SHA256 = "e5760a936fc36e764646fed5b4d43c5da42bb2696025e72e966a9443d274e71d";
 
 export const V3_ENDPOINTS = [
   {
@@ -2178,35 +2178,6 @@ export const V3_ENDPOINTS = [
     "isDestructive": false,
     "pathParams": [],
     "queryParams": []
-  },
-  {
-    "operationId": "uploadBusinessCustomers",
-    "method": "POST",
-    "path": "/v3/customers/upload",
-    "summary": "Upload business customers from CSV",
-    "description": "Requires the `customer:create` scope.",
-    "tags": [
-      "Business Customers"
-    ],
-    "scopes": [
-      "customer:create"
-    ],
-    "auth": [
-      "apiKeyAuth",
-      "bearerAuth"
-    ],
-    "readOnly": false,
-    "isDestructive": false,
-    "pathParams": [],
-    "queryParams": [],
-    "requestBody": {
-      "required": true,
-      "contentTypes": [
-        "multipart/form-data"
-      ],
-      "requiredFields": [],
-      "properties": []
-    }
   },
   {
     "operationId": "listDiscountCodes",
