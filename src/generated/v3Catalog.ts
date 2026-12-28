@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "df976e8dfba4474200ec7159aba10da760b0b9736dcf5c3a4f396a73420de746";
+export const V3_CATALOG_SOURCE_SHA256 = "dbc7623227007091c3725bd8330daa07d5409c7276c2f4fd23f2ad9b191e7893";
 
 export const V3_ENDPOINTS = [
   {
@@ -5618,7 +5618,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders",
     "summary": "List business orders",
-    "description": "Requires the `order:list` scope. Orders appear newest first. Each page contains up to 25 orders. Choose any period in the business’s available order history. The start and end dates can be up to 62 days apart. For a longer period, request separate date ranges and paginate through each one. If you omit both dates, the list covers the latest 62 days or all available history if it is shorter. An exact order ID lookup without dates searches all available history. If you receive HTTP 429 while running multiple order or customer searches, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
+    "description": "Requires the `order:list` scope. Orders appear newest first. Each page contains up to 25 orders. Choose any period in the business’s available order history. The start and end dates can be up to 62 days apart. For a longer period, request separate date ranges and paginate through each one. If you omit both dates, the list covers the latest 62 days or all available history if it is shorter. An exact order ID lookup without dates searches all available history. All API keys and OAuth apps for a business share the limits for `search_field=customer_email`. You can make up to 6 searches in any 10 seconds and 30 in any 60 seconds. Of those 30, up to 6 can use a search term shorter than 5 characters. Changing the product or the date range does not reset these limits. If you receive HTTP 429, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
     "tags": [
       "Orders"
     ],
