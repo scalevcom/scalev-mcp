@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "8ca2ef9c97e05f100090482fa47d9fa118c36e9ca8ab8f94a96a3353c2479be3";
+export const V3_CATALOG_SOURCE_SHA256 = "710263840ef269178e66424f22cc5d7c0bf9e21347b1d412d63d1a62f0d16839";
 
 export const V3_ENDPOINTS = [
   {
@@ -1791,7 +1791,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/customers",
     "summary": "List business customers",
-    "description": "Requires the `customer:list` scope.",
+    "description": "Requires the `customer:list` scope. If you receive HTTP 429 while running multiple order or customer searches, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
     "tags": [
       "Business Customers"
     ],
@@ -1805,7 +1805,17 @@ export const V3_ENDPOINTS = [
     "readOnly": true,
     "isDestructive": false,
     "pathParams": [],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search by customer name, email address or phone number.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
   },
   {
     "operationId": "createBusinessCustomer",
@@ -2142,7 +2152,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/customers/count",
     "summary": "Count business customers",
-    "description": "Requires the `customer:list` scope.",
+    "description": "Requires the `customer:list` scope. If you receive HTTP 429 while running multiple order or customer searches, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
     "tags": [
       "Business Customers"
     ],
@@ -2156,7 +2166,17 @@ export const V3_ENDPOINTS = [
     "readOnly": true,
     "isDestructive": false,
     "pathParams": [],
-    "queryParams": []
+    "queryParams": [
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search by customer name, email address or phone number.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
   },
   {
     "operationId": "listBusinessCustomerTags",
@@ -5598,7 +5618,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders",
     "summary": "List business orders",
-    "description": "Requires the `order:list` scope. Retrieves a paginated list of orders with optional filtering. The data is sorted by created_at in descending order and cannot be changed. Uses cursor-based pagination with default page size of 25 and maximum of 25.",
+    "description": "Requires the `order:list` scope. Orders appear newest first. Each page contains up to 25 orders. Choose any period in the business’s available order history. The start and end dates can be up to 62 days apart. For a longer period, request separate date ranges and paginate through each one. If you omit both dates, the list covers the latest 62 days or all available history if it is shorter. To search all available history, omit both dates and provide one complete, valid order ID. Use either `order_id` or `search` with `search_field=order_id`. Other filters, such as status, still apply. Multiple IDs and incomplete or invalid IDs use the same date range as other searches. All API keys and OAuth apps for a business share the limits for `search_field=customer_email`. You can make up to 6 searches in any 10 seconds and 30 in any 60 seconds. Of those 30, up to 6 can use a search term shorter than 5 characters. Changing the product or the date range does not reset these limits. If you receive HTTP 429, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
     "tags": [
       "Orders"
     ],
@@ -5729,13 +5749,30 @@ export const V3_ENDPOINTS = [
         }
       },
       {
+        "name": "customer_id",
+        "in": "query",
+        "required": false,
+        "description": "Filter orders by customer ID.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "draft_time_since",
+        "in": "query",
+        "required": false,
+        "description": "First order creation date, inclusive. Use an ISO 8601 date or timestamp. If you omit `draft_time_until`, the period ends 62 days after this date or today, whichever comes first.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
         "name": "draft_time_until",
         "in": "query",
         "required": false,
-        "description": "Filter orders by draft time until (ISO 8601 format)",
+        "description": "Last order creation date, inclusive. Use an ISO 8601 date or timestamp. If you omit `draft_time_since`, the period starts 62 days before this date.",
         "schema": {
-          "type": "string",
-          "format": "datetime"
+          "type": "string"
         }
       },
       {
@@ -5830,7 +5867,7 @@ export const V3_ENDPOINTS = [
         "name": "order_id",
         "in": "query",
         "required": false,
-        "description": "Filter orders by specific order ID",
+        "description": "Match an order ID exactly. For a single ID lookup across all available dates, omit `search` and both order creation dates.",
         "schema": {
           "type": "string"
         }
@@ -5944,7 +5981,7 @@ export const V3_ENDPOINTS = [
         "name": "product_id",
         "in": "query",
         "required": false,
-        "description": "Filter orders containing a specific product ID",
+        "description": "Filter orders containing any of the specified product IDs. Separate multiple IDs with commas.",
         "schema": {
           "type": "string"
         }
