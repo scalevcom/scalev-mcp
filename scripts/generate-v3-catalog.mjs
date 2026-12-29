@@ -7,6 +7,8 @@ import { parse } from "yaml";
 const METHODS = ["get", "post", "put", "patch", "delete"];
 const BUSINESS_AUTH_SCHEMES = new Set(["bearerAuth", "apiKeyAuth", "scalevOAuth"]);
 const DESTRUCTIVE_OPERATION_PATTERN = /(cancel|revoke|delete|remove|disconnect)/i;
+// These scopes start, stop or join real marketing email that spends the merchant's credit.
+const EMAIL_DELIVERY_SCOPES = new Set(["email_broadcast:send", "email_series:send"]);
 const OAUTH_FLOW_PATHS = new Set([
   "/v3/oauth/.well-known/oauth-authorization-server",
   "/v3/oauth/authorize",
@@ -60,7 +62,9 @@ for (const [openApiPath, pathItem] of Object.entries(spec.paths || {})) {
       scopes: unique([...oauthScopes(operation, pathItem, spec), ...documentedScopes(operation)]).sort(),
       auth: authSchemes(operation, pathItem, spec).sort(),
       readOnly: method === "get",
-      isDestructive: isDestructiveOperation(method, openApiPath, operation),
+      isDestructive:
+        isDestructiveOperation(method, openApiPath, operation) ||
+        oauthScopes(operation, pathItem, spec).some((scope) => EMAIL_DELIVERY_SCOPES.has(scope)),
       pathParams: parametersFor(parameters, "path"),
       queryParams: parametersFor(parameters, "query"),
       requestBody: requestBodyMetadata(spec, operation.requestBody)

@@ -2,11 +2,11 @@
 
 Generated from `src/generated/v3Catalog.ts`.
 
-- Source OpenAPI SHA-256: `710263840ef269178e66424f22cc5d7c0bf9e21347b1d412d63d1a62f0d16839`
-- Total catalog endpoints: 308
-- Read-only GET endpoints: 146
-- Non-destructive write/action endpoints: 123
-- Destructive write/action endpoints: 39
+- Source OpenAPI SHA-256: `38faeb09996ab89c067eab7cd553607f621d6a4f200200d23e9b722e28b38e26`
+- Total catalog endpoints: 355
+- Read-only GET endpoints: 164
+- Non-destructive write/action endpoints: 140
+- Destructive write/action endpoints: 51
 
 ## Submission Posture
 
@@ -23,6 +23,8 @@ Generated from `src/generated/v3Catalog.ts`.
 | Tag | Write endpoints |
 | --- | ---: |
 | Business Products | 36 |
+| Email Marketing | 29 |
+| Interactive OAuth | 22 |
 | WABA | 21 |
 | Orders | 20 |
 | Analytics Setup | 17 |
@@ -53,6 +55,17 @@ Generated from `src/generated/v3Catalog.ts`.
 | DELETE | `/v3/course-sections/{uuid}` | `deleteCourseSection` | Delete a course section |
 | DELETE | `/v3/customers/{customer_id}/addresses/{id}` | `deleteBusinessCustomerAddress` | Delete a business customer address |
 | DELETE | `/v3/discount-codes/{id}` | `deleteDiscountCode` | Delete a discount code |
+| DELETE | `/v3/email-automations/{id}` | `deleteEmailAutomation` | Delete an email automation |
+| DELETE | `/v3/email-broadcasts/{id}` | `deleteEmailBroadcast` | Delete an email broadcast |
+| POST | `/v3/email-broadcasts/{id}/schedule` | `scheduleEmailBroadcast` | Schedule an email broadcast |
+| DELETE | `/v3/email-series/{id}` | `deleteEmailSeries` | Delete an email series |
+| POST | `/v3/email-series/{id}/activate` | `activateEmailSeries` | Activate an email series |
+| POST | `/v3/email-series/{id}/contacts` | `enrollEmailSeriesContact` | Enroll a contact in an email series |
+| DELETE | `/v3/email-series/{id}/contacts/{customer_id}` | `unenrollEmailSeriesContact` | Remove a contact from an email series |
+| DELETE | `/v3/email-series/{id}/emails/{email_id}` | `removeEmailSeriesMessage` | Remove a message from an email series |
+| POST | `/v3/email-series/{id}/pause` | `pauseEmailSeries` | Pause an email series |
+| POST | `/v3/email-series/{id}/resume` | `resumeEmailSeries` | Resume an email series |
+| DELETE | `/v3/email-templates/{id}` | `deleteEmailTemplate` | Delete an email template |
 | POST | `/v3/emails` | `sendEmail` | Send or schedule a transactional email |
 | POST | `/v3/emails/{id}/cancel` | `cancelEmail` | Cancel a scheduled email |
 | POST | `/v3/emails/batch` | `sendEmailBatch` | Submit up to 100 emails atomically |
@@ -60,6 +73,7 @@ Generated from `src/generated/v3Catalog.ts`.
 | DELETE | `/v3/google-ads/destinations/{id}` | `disableGoogleAdsDestination` | Disable a Google Ads destination |
 | DELETE | `/v3/gtm/{id}` | `deleteGtmContainer` | Delete a Google Tag Manager container |
 | DELETE | `/v3/kwai-pixels/{id}` | `deleteKwaiPixel` | Delete a SnackVideo pixel |
+| DELETE | `/v3/marketing-email-identities/{id}` | `deleteMarketingEmailIdentity` | Delete a marketing email identity |
 | POST | `/v3/orders/{id}/duplicate` | `duplicateOrder` | Duplicate and cancel an order |
 | POST | `/v3/orders/cancel-awb` | `cancelOrderAwb` | Cancel airway bills for orders |
 | POST | `/v3/orders/delete` | `deleteOrders` | Delete orders in bulk |

@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "710263840ef269178e66424f22cc5d7c0bf9e21347b1d412d63d1a62f0d16839";
+export const V3_CATALOG_SOURCE_SHA256 = "38faeb09996ab89c067eab7cd553607f621d6a4f200200d23e9b722e28b38e26";
 
 export const V3_ENDPOINTS = [
   {
@@ -2454,6 +2454,826 @@ export const V3_ENDPOINTS = [
     "queryParams": []
   },
   {
+    "operationId": "listEmailAutomations",
+    "method": "GET",
+    "path": "/v3/email-automations",
+    "summary": "List email automations",
+    "description": "Requires the `rule:list` scope. Lists automation rules, newest first.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createEmailAutomation",
+    "method": "POST",
+    "path": "/v3/email-automations",
+    "summary": "Create an email automation",
+    "description": "Requires the `rule:create` scope. Creates an automation rule. It is active immediately unless `is_active` is `false`, and an active rule sends real email that uses email credit when a trigger matches. Create it inactive unless the user asked to start it.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailAutomationCreateRequest",
+      "requiredFields": [
+        "action_config",
+        "action_type",
+        "name",
+        "triggers"
+      ],
+      "properties": [
+        "action_config",
+        "action_type",
+        "is_active",
+        "name",
+        "triggers"
+      ]
+    }
+  },
+  {
+    "operationId": "getEmailAutomation",
+    "method": "GET",
+    "path": "/v3/email-automations/{id}",
+    "summary": "Get an email automation",
+    "description": "Requires the `rule:read` scope. Returns one automation rule with its triggers and activity.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "updateEmailAutomation",
+    "method": "PATCH",
+    "path": "/v3/email-automations/{id}",
+    "summary": "Update an email automation",
+    "description": "Requires the `rule:update` scope. Updates the provided rule fields. `triggers` replaces the whole list; include an existing trigger ID to keep it. Changes to an active rule apply to future events.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailAutomationUpdateRequest",
+      "requiredFields": [],
+      "properties": [
+        "action_config",
+        "action_type",
+        "is_active",
+        "name",
+        "triggers"
+      ]
+    }
+  },
+  {
+    "operationId": "deleteEmailAutomation",
+    "method": "DELETE",
+    "path": "/v3/email-automations/{id}",
+    "summary": "Delete an email automation",
+    "description": "Requires the `rule:delete` scope. Deletes an automation rule.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailAutomationExecutions",
+    "method": "GET",
+    "path": "/v3/email-automations/{id}/executions",
+    "summary": "List email automation executions",
+    "description": "Requires the `rule:read` scope. Lists the runs of an automation rule, newest first.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "toggleEmailAutomation",
+    "method": "POST",
+    "path": "/v3/email-automations/{id}/toggle",
+    "summary": "Toggle an email automation",
+    "description": "Requires the `rule:update` scope. Switches a rule between active and inactive. Read the rule first: an active rule sends real email that uses email credit when a trigger matches.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "rule:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailBroadcasts",
+    "method": "GET",
+    "path": "/v3/email-broadcasts",
+    "summary": "List email broadcasts",
+    "description": "Requires the `email_broadcast:list` scope. Lists broadcasts, pinned first and then newest first. Archived broadcasts are omitted unless `status` is `archived`.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search broadcasts.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Filter by broadcast status.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "scheduled",
+            "sending",
+            "sent",
+            "failed",
+            "archived"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createEmailBroadcast",
+    "method": "POST",
+    "path": "/v3/email-broadcasts",
+    "summary": "Create an email broadcast",
+    "description": "Requires the `email_broadcast:create` scope. Creates a draft broadcast. Nothing is sent until it is scheduled. A sender email, when provided, must use a verified sender domain. If `recipient_filter` has no inclusion rules, the broadcast targets every eligible customer.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailBroadcastRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "footer",
+        "header",
+        "is_pinned",
+        "preview_text",
+        "recipient_filter",
+        "reply_to_email",
+        "sender_email",
+        "sender_name",
+        "split_test",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "listEmailBroadcastRecipients",
+    "method": "GET",
+    "path": "/v3/email-broadcasts/{email_broadcast_id}/recipients",
+    "summary": "List recipients of an email broadcast",
+    "description": "Requires the `email_broadcast_recipient:list` scope. Lists the recipients of a broadcast and their delivery state.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_recipient:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "email_broadcast_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "metric",
+        "in": "query",
+        "required": false,
+        "description": "Return only recipients counted by this metric.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "delivered_count",
+            "opened_count",
+            "bounced_count",
+            "complained_count",
+            "failed_count"
+          ]
+        }
+      },
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search recipients.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Filter by recipient status.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "getEmailBroadcast",
+    "method": "GET",
+    "path": "/v3/email-broadcasts/{id}",
+    "summary": "Get an email broadcast",
+    "description": "Requires the `email_broadcast:read` scope. Returns one broadcast with its content, audience and delivery counts.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "updateEmailBroadcast",
+    "method": "PATCH",
+    "path": "/v3/email-broadcasts/{id}",
+    "summary": "Update an email broadcast",
+    "description": "Requires the `email_broadcast:update` scope. Updates the provided broadcast fields. Split-test content can only be edited while the broadcast is a draft.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailBroadcastRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "footer",
+        "header",
+        "is_pinned",
+        "preview_text",
+        "recipient_filter",
+        "reply_to_email",
+        "sender_email",
+        "sender_name",
+        "split_test",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "deleteEmailBroadcast",
+    "method": "DELETE",
+    "path": "/v3/email-broadcasts/{id}",
+    "summary": "Delete an email broadcast",
+    "description": "Requires the `email_broadcast:delete` scope. Deletes a broadcast. A broadcast that is currently sending cannot be deleted.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "archiveEmailBroadcast",
+    "method": "POST",
+    "path": "/v3/email-broadcasts/{id}/archive",
+    "summary": "Archive an email broadcast",
+    "description": "Requires the `email_broadcast:update` scope. Archives a broadcast. A broadcast that is currently sending cannot be archived.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "restoreEmailBroadcast",
+    "method": "POST",
+    "path": "/v3/email-broadcasts/{id}/restore",
+    "summary": "Restore an archived broadcast",
+    "description": "Requires the `email_broadcast:update` scope. Restores an archived broadcast.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "scheduleEmailBroadcast",
+    "method": "POST",
+    "path": "/v3/email-broadcasts/{id}/schedule",
+    "summary": "Schedule an email broadcast",
+    "description": "Requires the `email_broadcast:send` scope. Schedules real email to every matching customer and uses email credit. A time that is not in the future starts sending immediately. The broadcast needs a subject, body, sender name and verified sender email. Confirm the audience and time with the user first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailBroadcastScheduleRequest",
+      "requiredFields": [
+        "scheduled_at"
+      ],
+      "properties": [
+        "scheduled_at"
+      ]
+    }
+  },
+  {
+    "operationId": "countEmailBroadcastRecipients",
+    "method": "POST",
+    "path": "/v3/email-broadcasts/recipient-count",
+    "summary": "Count matching broadcast recipients",
+    "description": "Requires the `email_broadcast:read` scope. Counts the customers that a recipient filter currently matches. Check this before scheduling. A filter without inclusion rules matches every eligible customer.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailBroadcastRecipientCountRequest",
+      "requiredFields": [
+        "recipient_filter"
+      ],
+      "properties": [
+        "recipient_filter"
+      ]
+    }
+  },
+  {
+    "operationId": "renderEmailBroadcastPreview",
+    "method": "POST",
+    "path": "/v3/email-broadcasts/render-preview",
+    "summary": "Render a broadcast preview",
+    "description": "Requires the `email_broadcast:read` scope. Renders broadcast content as HTML with sample customer values. Nothing is saved or sent.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailBroadcastPreviewRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "footer",
+        "header",
+        "preview_text"
+      ]
+    }
+  },
+  {
     "operationId": "listEmailEvents",
     "method": "GET",
     "path": "/v3/email-events",
@@ -2726,6 +3546,1141 @@ export const V3_ENDPOINTS = [
     ],
     "readOnly": false,
     "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailSeries",
+    "method": "GET",
+    "path": "/v3/email-series",
+    "summary": "List email series",
+    "description": "Requires the `email_series:read` scope. Lists email series, pinned first and then newest first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search email series.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Filter by series status.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "active",
+            "paused"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createEmailSeries",
+    "method": "POST",
+    "path": "/v3/email-series",
+    "summary": "Create an email series",
+    "description": "Requires the `email_series:create` scope. Creates a draft email series. Add messages before activating it.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesCreateRequest",
+      "requiredFields": [
+        "name"
+      ],
+      "properties": [
+        "description",
+        "exclude_config",
+        "footer",
+        "header",
+        "is_evergreen",
+        "is_pinned",
+        "name",
+        "reply_to_email",
+        "sender_email",
+        "sender_name"
+      ]
+    }
+  },
+  {
+    "operationId": "getEmailSeries",
+    "method": "GET",
+    "path": "/v3/email-series/{id}",
+    "summary": "Get an email series",
+    "description": "Requires the `email_series:read` scope. Returns one email series with its messages and metrics.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "updateEmailSeries",
+    "method": "PATCH",
+    "path": "/v3/email-series/{id}",
+    "summary": "Update an email series",
+    "description": "Requires the `email_series:update` scope. Updates the provided series fields.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesUpdateRequest",
+      "requiredFields": [],
+      "properties": [
+        "description",
+        "exclude_config",
+        "footer",
+        "header",
+        "is_pinned",
+        "name",
+        "reply_to_email",
+        "sender_email",
+        "sender_name"
+      ]
+    }
+  },
+  {
+    "operationId": "deleteEmailSeries",
+    "method": "DELETE",
+    "path": "/v3/email-series/{id}",
+    "summary": "Delete an email series",
+    "description": "Requires the `email_series:delete` scope. Deletes a series and stops its active enrollments. Automation rules that use the series lose that trigger, or are deleted when nothing else remains.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "activateEmailSeries",
+    "method": "POST",
+    "path": "/v3/email-series/{id}/activate",
+    "summary": "Activate an email series",
+    "description": "Requires the `email_series:send` scope. Activates a series so enrolled contacts receive real email that uses email credit. The series needs a sender name and verified sender email. Confirm with the user first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailSeriesContacts",
+    "method": "GET",
+    "path": "/v3/email-series/{id}/contacts",
+    "summary": "List enrolled contacts",
+    "description": "Requires the `email_series:read` scope. Lists the contacts enrolled in a series.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Filter by enrollment status.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "active",
+            "completed",
+            "cancelled"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "enrollEmailSeriesContact",
+    "method": "POST",
+    "path": "/v3/email-series/{id}/contacts",
+    "summary": "Enroll a contact in an email series",
+    "description": "Requires the `email_series:send` scope. Enrolls one customer. In an active series the customer receives real email that uses email credit. Confirm with the user first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesEnrollmentRequest",
+      "requiredFields": [
+        "customer_id"
+      ],
+      "properties": [
+        "customer_id"
+      ]
+    }
+  },
+  {
+    "operationId": "unenrollEmailSeriesContact",
+    "method": "DELETE",
+    "path": "/v3/email-series/{id}/contacts/{customer_id}",
+    "summary": "Remove a contact from an email series",
+    "description": "Requires the `email_series:send` scope. Stops the active enrollment of a customer in a series.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "customer_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "addEmailSeriesMessage",
+    "method": "POST",
+    "path": "/v3/email-series/{id}/emails",
+    "summary": "Add a message to an email series",
+    "description": "Requires the `email_series:create` scope. Adds a message to the end of a series.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesMessageRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "delay_unit",
+        "delay_value",
+        "exclude_config",
+        "is_enabled",
+        "preview_text",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "updateEmailSeriesMessage",
+    "method": "PATCH",
+    "path": "/v3/email-series/{id}/emails/{email_id}",
+    "summary": "Update a message in an email series",
+    "description": "Requires the `email_series:update` scope. Updates the provided message fields. Delay and enabled changes also affect contacts already enrolled.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "email_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesMessageRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "delay_unit",
+        "delay_value",
+        "exclude_config",
+        "is_enabled",
+        "preview_text",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "removeEmailSeriesMessage",
+    "method": "DELETE",
+    "path": "/v3/email-series/{id}/emails/{email_id}",
+    "summary": "Remove a message from an email series",
+    "description": "Requires the `email_series:update` scope. Removes a message from a series.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "email_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailSeriesMessageMetricRecipients",
+    "method": "GET",
+    "path": "/v3/email-series/{id}/emails/{email_id}/stats/recipients",
+    "summary": "List recipients of a series message by metric",
+    "description": "Requires the `email_series:read` scope. Lists the deliveries counted by a metric of one series message.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "email_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "metric",
+        "in": "query",
+        "required": true,
+        "description": "Metric to inspect.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "total_sends",
+            "sent_count",
+            "failed_count",
+            "skipped_count",
+            "delivered_count",
+            "bounced_count",
+            "complained_count",
+            "opened_count"
+          ]
+        }
+      },
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search recipients.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "reorderEmailSeriesMessages",
+    "method": "PATCH",
+    "path": "/v3/email-series/{id}/emails/reorder",
+    "summary": "Reorder messages in an email series",
+    "description": "Requires the `email_series:update` scope. Reorders the messages. `order` must contain every current message ID exactly once.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailSeriesReorderRequest",
+      "requiredFields": [
+        "order"
+      ],
+      "properties": [
+        "order"
+      ]
+    }
+  },
+  {
+    "operationId": "pauseEmailSeries",
+    "method": "POST",
+    "path": "/v3/email-series/{id}/pause",
+    "summary": "Pause an email series",
+    "description": "Requires the `email_series:send` scope. Pauses delivery of an active series. Confirm with the user first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailSeriesRelations",
+    "method": "GET",
+    "path": "/v3/email-series/{id}/relations",
+    "summary": "List automation rules using an email series",
+    "description": "Requires the `email_series:read` scope. Lists the automation rules that change if the series is deleted.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "resumeEmailSeries",
+    "method": "POST",
+    "path": "/v3/email-series/{id}/resume",
+    "summary": "Resume an email series",
+    "description": "Requires the `email_series:send` scope. Resumes a paused series so enrolled contacts receive real email that uses email credit. Confirm with the user first.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:send"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listEmailSeriesMetricRecipients",
+    "method": "GET",
+    "path": "/v3/email-series/{id}/stats/recipients",
+    "summary": "List recipients of an email series by metric",
+    "description": "Requires the `email_series:read` scope. Lists the contacts or deliveries counted by a series metric.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_series:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [
+      {
+        "name": "metric",
+        "in": "query",
+        "required": true,
+        "description": "Metric to inspect.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "total_enrolled",
+            "active_contacts",
+            "completed_contacts",
+            "cancelled_contacts",
+            "total_sends",
+            "sent_count",
+            "failed_count",
+            "skipped_count",
+            "delivered_count",
+            "bounced_count",
+            "complained_count",
+            "opened_count"
+          ]
+        }
+      },
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search recipients.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "listEmailTemplates",
+    "method": "GET",
+    "path": "/v3/email-templates",
+    "summary": "List email templates",
+    "description": "Requires the `email_broadcast_template:list` scope. Lists reusable broadcast templates, newest first.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "email_broadcast_template:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search by template name or subject.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createEmailTemplate",
+    "method": "POST",
+    "path": "/v3/email-templates",
+    "summary": "Create an email template",
+    "description": "Requires the `email_broadcast_template:create` scope. Creates a reusable broadcast template. The name must be unique in the business.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "email_broadcast_template:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailTemplateCreateRequest",
+      "requiredFields": [
+        "body",
+        "name",
+        "subject"
+      ],
+      "properties": [
+        "body",
+        "footer",
+        "header",
+        "name",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "getEmailTemplate",
+    "method": "GET",
+    "path": "/v3/email-templates/{id}",
+    "summary": "Get an email template",
+    "description": "Requires the `email_broadcast_template:read` scope. Returns one template with its content.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "email_broadcast_template:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "updateEmailTemplate",
+    "method": "PATCH",
+    "path": "/v3/email-templates/{id}",
+    "summary": "Update an email template",
+    "description": "Requires the `email_broadcast_template:update` scope. Updates the provided template fields.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "email_broadcast_template:update"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "EmailTemplateUpdateRequest",
+      "requiredFields": [],
+      "properties": [
+        "body",
+        "footer",
+        "header",
+        "name",
+        "subject"
+      ]
+    }
+  },
+  {
+    "operationId": "deleteEmailTemplate",
+    "method": "DELETE",
+    "path": "/v3/email-templates/{id}",
+    "summary": "Delete an email template",
+    "description": "Requires the `email_broadcast_template:delete` scope. Deletes a template.",
+    "tags": [
+      "Email Marketing"
+    ],
+    "scopes": [
+      "email_broadcast_template:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
     "pathParams": [
       {
         "name": "id",
@@ -5528,6 +7483,237 @@ export const V3_ENDPOINTS = [
         "description": "Legacy numeric location ID.",
         "schema": {
           "type": "integer"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "listMarketingEmailIdentities",
+    "method": "GET",
+    "path": "/v3/marketing-email-identities",
+    "summary": "List marketing email identities",
+    "description": "Requires the `email_broadcast_identity:list` scope. Lists the sender domains registered for email marketing and their verification state.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:list"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [
+      {
+        "name": "next_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the next page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "page_size",
+        "in": "query",
+        "required": false,
+        "description": "Cursor page size.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      {
+        "name": "previous_cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque cursor for the previous page.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "name": "search",
+        "in": "query",
+        "required": false,
+        "description": "Search sender identities.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "operationId": "createMarketingEmailIdentity",
+    "method": "POST",
+    "path": "/v3/marketing-email-identities",
+    "summary": "Create a marketing email identity",
+    "description": "Requires the `email_broadcast_identity:create` scope. Registers a sender domain. Add the returned DNS records at the domain provider before sending from it.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:create"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": false,
+    "pathParams": [],
+    "queryParams": [],
+    "requestBody": {
+      "required": true,
+      "contentTypes": [
+        "application/json"
+      ],
+      "schemaRef": "MarketingEmailIdentityRequest",
+      "requiredFields": [
+        "email",
+        "name"
+      ],
+      "properties": [
+        "email",
+        "name"
+      ]
+    }
+  },
+  {
+    "operationId": "getMarketingEmailIdentity",
+    "method": "GET",
+    "path": "/v3/marketing-email-identities/{id}",
+    "summary": "Get a marketing email identity",
+    "description": "Requires the `email_broadcast_identity:read` scope. Returns one sender domain with its verification records.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "deleteMarketingEmailIdentity",
+    "method": "DELETE",
+    "path": "/v3/marketing-email-identities/{id}",
+    "summary": "Delete a marketing email identity",
+    "description": "Requires the `email_broadcast_identity:delete` scope. Deletes a sender domain. Email can no longer be sent from it.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:delete"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": false,
+    "isDestructive": true,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "checkMarketingEmailIdentity",
+    "method": "GET",
+    "path": "/v3/marketing-email-identities/{id}/check",
+    "summary": "Check a sender email address",
+    "description": "Requires the `email_broadcast_identity:read` scope. Returns whether the sender domain exists in the business and is verified.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    ],
+    "queryParams": []
+  },
+  {
+    "operationId": "checkMarketingEmailIdentityMailketing",
+    "method": "GET",
+    "path": "/v3/marketing-email-identities/{id}/mailketing-check",
+    "summary": "Check Mailketing verification",
+    "description": "Requires the `email_broadcast_identity:read` scope. Rechecks Mailketing verification and returns the updated sender domain.",
+    "tags": [
+      "Email Marketing",
+      "Interactive OAuth"
+    ],
+    "scopes": [
+      "email_broadcast_identity:read"
+    ],
+    "auth": [
+      "apiKeyAuth",
+      "bearerAuth",
+      "scalevOAuth"
+    ],
+    "readOnly": true,
+    "isDestructive": false,
+    "pathParams": [
+      {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
         }
       }
     ],
