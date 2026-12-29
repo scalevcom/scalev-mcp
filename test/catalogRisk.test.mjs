@@ -115,3 +115,41 @@ describe("catalog browser and dashboard boundaries", () => {
     }
   });
 });
+
+describe("email marketing catalog", () => {
+  const source = readFileSync(new URL("../src/generated/v3Catalog.ts", import.meta.url), "utf8");
+  const marker = "export const V3_ENDPOINTS = ";
+  const start = source.indexOf(marker) + marker.length;
+  const endpoints = JSON.parse(source.slice(start, source.indexOf("\n] as const", start) + 2));
+  const byId = new Map(endpoints.map((endpoint) => [endpoint.operationId, endpoint]));
+
+  it("lets agents draft a broadcast without treating it as a send", () => {
+    expect(byId.get("createEmailBroadcast")).toMatchObject({
+      method: "POST",
+      path: "/v3/email-broadcasts",
+      scopes: ["email_broadcast:create"],
+      isDestructive: false
+    });
+  });
+
+  it.each([
+    "scheduleEmailBroadcast",
+    "activateEmailSeries",
+    "pauseEmailSeries",
+    "resumeEmailSeries",
+    "enrollEmailSeriesContact",
+    "unenrollEmailSeriesContact"
+  ])("marks %s as destructive", (operationId) => {
+    expect(byId.get(operationId)?.isDestructive).toBe(true);
+  });
+
+  it("keeps routes that need a signed-in member out of the catalog", () => {
+    const paths = endpoints.map((endpoint) => endpoint.path);
+    for (const path of [
+      "/v3/rules",
+      "/v3/email-broadcast-templates",
+      "/v3/public-email-previews",
+      "/v3/email-series/{id}/contacts/upload"
+    ]) expect(paths).not.toContain(path);
+  });
+});
