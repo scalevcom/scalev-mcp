@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "710263840ef269178e66424f22cc5d7c0bf9e21347b1d412d63d1a62f0d16839";
+export const V3_CATALOG_SOURCE_SHA256 = "d5d3c1e31dec1d7607c9a8663517543218fecbc8ba29c4bb6a280e44fc4925c6";
 
 export const V3_ENDPOINTS = [
   {
@@ -5618,7 +5618,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders",
     "summary": "List business orders",
-    "description": "Requires the `order:list` scope. Orders appear newest first. Each page contains up to 25 orders. Choose any period in the business’s available order history. The start and end dates can be up to 62 days apart. For a longer period, request separate date ranges and paginate through each one. If you omit both dates, the list covers the latest 62 days or all available history if it is shorter. To search all available history, omit both dates and provide one complete, valid order ID. Use either `order_id` or `search` with `search_field=order_id`. Other filters, such as status, still apply. Multiple IDs and incomplete or invalid IDs use the same date range as other searches. All API keys and OAuth apps for a business share the limits for `search_field=customer_email`. You can make up to 6 searches in any 10 seconds and 30 in any 60 seconds. Of those 30, up to 6 can use a search term shorter than 5 characters. Changing the product or the date range does not reset these limits. If you receive HTTP 429, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
+    "description": "Requires the `order:list` scope. Orders appear newest first. Each page contains up to 25 orders. If you receive HTTP 429, wait for the number of seconds in `Retry-After` when present. Retry the same GET with the same filters and cursor. Choose any period in the business’s available order history. The start and end dates can be up to 62 days apart. For a longer period, request separate date ranges and paginate through each one. If you omit both dates, the list covers the latest 62 days or all available history if it is shorter. To search all available history, omit both dates and provide one complete, valid order ID. Use either `order_id` or `search` with `search_field=order_id`. Other filters, such as status, still apply. Multiple IDs and incomplete or invalid IDs use the same date range as other searches. All API keys and OAuth apps for a business share the limits for `search_field=customer_email`. You can make up to 6 searches in any 10 seconds and 30 in any 60 seconds. Of those 30, up to 6 can use a search term shorter than 5 characters. Changing the product or the date range does not reset these limits. If you receive HTTP 429, wait for the number of seconds in `Retry-After` before retrying. If the header is missing, increase the delay between retries.",
     "tags": [
       "Orders"
     ],
@@ -6175,7 +6175,7 @@ export const V3_ENDPOINTS = [
     "method": "GET",
     "path": "/v3/orders/{id}",
     "summary": "Get a business order",
-    "description": "Requires the `order:read` scope. Retrieve detailed information about a specific order.",
+    "description": "Requires the `order:read` scope. Retrieve detailed information about a specific order. If you receive HTTP 429, wait for the number of seconds in `Retry-After` when present. Retry the same GET with the same order ID.",
     "tags": [
       "Orders"
     ],

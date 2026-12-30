@@ -301,6 +301,15 @@ describe("scalevApiUrl", () => {
     });
   });
 
+  it("passes on the order read retry delay without retrying or exposing the response body", async () => {
+    const fetch = vi.fn(async () => new Response("private data", {status: 429, headers: {"Retry-After": "3"}}));
+    vi.stubGlobal("fetch", fetch);
+    await expect(
+      scalevApiBusinessRequest(env, { token: "raw-oauth-token" }, { method: "GET", path: "/v3/orders" })
+    ).rejects.toThrow("Wait 3 seconds before retrying the same request.");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
   it("maps common Scalev API authorization and rate limit failures to Claude-friendly messages", async () => {
     vi.stubGlobal(
       "fetch",
