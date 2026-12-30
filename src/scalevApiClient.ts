@@ -216,6 +216,11 @@ function errorMessage(response: Response, payload: unknown, text: string): strin
   }
 
   if (response.status === 429) {
+    const delay = response.headers.get("retry-after");
+    if (delay && /^\d{1,6}$/.test(delay)) {
+      const seconds = Number(delay);
+      return `Scalev API rate limit reached${codePart}${requestIdPart}. Wait ${seconds} ${seconds === 1 ? "second" : "seconds"} before retrying the same request.`;
+    }
     return [
       `Scalev API rate limit reached${codePart}${requestIdPart}:`,
       "wait before retrying this Scalev action."
