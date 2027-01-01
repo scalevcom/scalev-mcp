@@ -3,7 +3,7 @@
 
 import type { V3Endpoint } from "../catalog";
 
-export const V3_CATALOG_SOURCE_SHA256 = "036d16ccf17c85283f754ae900a6a0de7403aca2f664e78744ee456b7d78f21d";
+export const V3_CATALOG_SOURCE_SHA256 = "0cdb52138d5e9d310b335c0fd6e8e542593a09841a35159b5516d52025dc61c2";
 
 export const V3_ENDPOINTS = [
   {
@@ -5537,12 +5537,14 @@ export const V3_ENDPOINTS = [
     "operationId": "listBusinessUsers",
     "method": "GET",
     "path": "/v3/me/business-users",
-    "summary": "List authenticated user's business-user memberships",
-    "description": "Returns the authenticated caller's business-user memberships. This is a user-scoped endpoint and does not use `b_uid` or selected-business context. Results use regular v3 cursor pagination ordered by membership ID descending by default. Use `sort_direction=asc` to list the earliest business membership first.",
+    "summary": "List business memberships",
+    "description": "Signed-in users can list their memberships. API keys and OAuth tokens require the `business_user:list` scope. A key can only return its creator’s membership in the key’s business. OAuth returns the authorizing member for each enabled business where the token and member have permission. API keys and OAuth tokens receive only the membership ID and business summary. No `b_uid` is required. Results are ordered by descending membership ID. Use `sort_direction=asc` to list the earliest membership first.",
     "tags": [
       "Business Users"
     ],
-    "scopes": [],
+    "scopes": [
+      "business_user:list"
+    ],
     "auth": [
       "apiKeyAuth",
       "bearerAuth",
@@ -6377,7 +6379,7 @@ export const V3_ENDPOINTS = [
     "method": "PATCH",
     "path": "/v3/orders/{id}/customer",
     "summary": "Update order customer data",
-    "description": "Requires the `order:update` scope. Update the customer associated with an order.",
+    "description": "Requires the `order:update` scope. Assign an order to another customer in the same business.",
     "tags": [
       "Orders"
     ],
